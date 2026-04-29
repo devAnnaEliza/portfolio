@@ -1,0 +1,42 @@
+@keyframes lineNoise {
+  0% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-1px);
+  }
+
+  50% {
+    transform: translateY(1px);
+  }
+
+  75% {
+    transform: translateY(-0.5px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.motion-line {
+  animation: lineNoise 2.8s ease-in-out infinite;
+}
+
+.soft-pulse {
+  animation: softPulse 2.4s ease-in-out infinite;
+}
