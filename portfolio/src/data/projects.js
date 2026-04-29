@@ -1,0 +1,58 @@
+export const projects = [
+  {
+    id: 'trustcheck',
+    number: '01',
+    title: 'TrustCheck',
+    status: 'Em desenvolvimento',
+    featured: true,
+    stack: ['Next.js', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker'],
+    thumbnail: '/images/projects/trustcheck.webp',
+    gallery: ['/images/projects/trustcheck.webp'],
+    githubUrl: '',
+    demoUrl: '',
+    description:
+      'Plataforma freemium de verificação de segurança para compras online, com arquitetura preparada para agentes de IA, filas assíncronas, histórico de verificações e expansão para web, mobile e extensão de navegador.',
+  },
+  {
+    id: 'posicionados',
+    number: '02',
+    title: 'Site Institucional Posicionados',
+    status: 'Finalizado',
+    featured: true,
+    stack: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'PostgreSQL'],
+    thumbnail: '/images/projects/posicionados.webp',
+    gallery: ['/images/projects/posicionados.webp'],
+    githubUrl: '',
+    demoUrl: '',
+    description:
+      'Site institucional com autenticação de usuários, backend em Node.js e Express, banco PostgreSQL via Supabase, segurança com JWT, bcrypt e Row Level Security, além de deploy serverless na Vercel.',
+  },
+  {
+    id: 'portfolio',
+    number: '03',
+    title: 'Portfólio Profissional',
+    status: 'Em construção',
+    featured: true,
+    stack: ['React', 'JavaScript', 'CSS', 'Vite'],
+    thumbnail: '/images/projects/portfolio.webp',
+    gallery: ['/images/projects/portfolio.webp'],
+    githubUrl: '',
+    demoUrl: '',
+    description:
+      'Portfólio profissional one-page com identidade visual autoral, foco em projetos, animações sutis, tema inspirado em frequência sonora e arquitetura preparada para backend futuro.',
+  },
+  {
+    id: 'data-cleaning',
+    number: '04',
+    title: 'Tratamento de Dados',
+    status: 'Finalizado',
+    featured: false,
+    stack: ['Python', 'Pandas'],
+    thumbnail: '/images/projects/data-cleaning.webp',
+    gallery: ['/images/projects/data-cleaning.webp'],
+    githubUrl: '',
+    demoUrl: '',
+    description:
+      'Projeto de limpeza, normalização e exportação de dataset utilizando Python e Pandas, com tratamento de campos como duração, data, pulso e demais valores estruturados.',
+  },
+]

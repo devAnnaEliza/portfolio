@@ -1,3 +1,6 @@
-import { React } from 'react'
-
-export default App
+export default function App() {
+  return (
+    <main>
+    </main>
+  )
+}
