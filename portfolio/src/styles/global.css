@@ -107,6 +107,10 @@ main {
     opacity var(--transition-fast);
 }
 
+.navbar__link.is-active {
+  color: var(--color-accent);
+}
+
 .navbar__link:hover,
 .navbar__icon-link:hover {
   color: var(--color-text);
