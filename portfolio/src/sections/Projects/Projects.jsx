@@ -1,9 +1,20 @@
+import { useState } from 'react'
 import './Projects.css'
+import ProjectOverlay from '../../components/project/ProjectOverlay'
 import ProjectTrack from '../../components/project/ProjectTrack'
 import { getProjects } from '../../services/projectService'
 
 export default function Projects() {
   const projects = getProjects()
+  const [selectedProject, setSelectedProject] = useState(null)
+
+  function handleProjectSelect(project) {
+    setSelectedProject(project)
+  }
+
+  function handleOverlayClose() {
+    setSelectedProject(null)
+  }
 
   return (
     <section className="projects section" id="projects">
@@ -15,10 +26,16 @@ export default function Projects() {
 
         <div className="projects__list">
           {projects.map((project) => (
-            <ProjectTrack project={project} key={project.id} />
+            <ProjectTrack
+              project={project}
+              key={project.id}
+              onSelect={handleProjectSelect}
+            />
           ))}
         </div>
       </div>
+
+      <ProjectOverlay project={selectedProject} onClose={handleOverlayClose} />
     </section>
   )
 }

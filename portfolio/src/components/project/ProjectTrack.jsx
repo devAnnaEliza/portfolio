@@ -1,11 +1,13 @@
 import { trackEvent } from '../../services/analyticsService'
 
-export default function ProjectTrack({ project }) {
+export default function ProjectTrack({ project, onSelect }) {
   function handleProjectClick() {
     trackEvent('project_open', {
       projectId: project.id,
       projectTitle: project.title,
     })
+
+    onSelect(project)
   }
 
   return (
