@@ -19,4 +19,9 @@ export const timeline = [
     year: '2026',
     title: 'Projetos autorais e produto digital',
   },
+  {
+    id: 'portfolio',
+    year: '2026',
+    title: 'Projetos autorais',
+  },
 ]
