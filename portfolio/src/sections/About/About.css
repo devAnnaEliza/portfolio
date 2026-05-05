@@ -80,6 +80,7 @@
   font-size: 0.8rem;
 }
 
+/* TABLET */
 @media (max-width: 1024px) {
   .about__points {
     grid-template-columns: repeat(2, 1fr);
@@ -87,6 +88,7 @@
   }
 }
 
+/* MOBILE */
 @media (max-width: 640px) {
   .about__points {
     grid-template-columns: 1fr;

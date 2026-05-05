@@ -1,0 +1,41 @@
+.contact__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.contact__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contact__text {
+  max-width: 480px;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.contact__link {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition-fast);
+}
+
+.contact__link:hover {
+  color: var(--color-text);
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+  .contact__links {
+    gap: var(--space-4);
+  }
+}
