@@ -1,10 +1,11 @@
 import './Hero.css'
+
 import SoundLine from '../../components/SoundLine/SoundLine'
 
 export default function Hero() {
   return (
     <section className="hero section" id="hero">
-      <div className="container hero__inner">
+      <div className="container hero__inner hero__intro">
         <span className="hero__kicker">Full Stack Developer</span>
 
         <h1 className="hero__title">
