@@ -53,6 +53,10 @@
   transform: scaleX(1);
 }
 
+.contact__sound-line {
+  margin-top: var(--space-4);
+}
+
 /* MOBILE */
 
 @media (max-width: 640px) {

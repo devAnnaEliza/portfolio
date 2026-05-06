@@ -1,4 +1,5 @@
 import './Contact.css'
+import SoundLine from '../../components/SoundLine/SoundLine'
 import { socialLinks } from '../../data/socialLinks'
 import { trackEvent } from '../../services/analyticsService'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
@@ -43,6 +44,9 @@ export default function Contact() {
             </a>
           ))}
         </div>
+
+        <SoundLine variant="contact" className="contact__sound-line" />
+        
       </div>
     </section>
   )

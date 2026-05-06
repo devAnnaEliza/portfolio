@@ -1,4 +1,5 @@
 import './Hero.css'
+import SoundLine from '../../components/SoundLine/SoundLine'
 
 export default function Hero() {
   return (
@@ -14,7 +15,7 @@ export default function Hero() {
           Construindo aplicações com estrutura, clareza e identidade.
         </p>
 
-        <div className="hero__line" />
+        <SoundLine variant="hero" className="hero__sound-line" />
       </div>
     </section>
   )
