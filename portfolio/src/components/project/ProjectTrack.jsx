@@ -1,6 +1,6 @@
 import { trackEvent } from '../../services/analyticsService'
 
-export default function ProjectTrack({ project, onSelect }) {
+export default function ProjectTrack({ project, onSelect, className }) {
   function handleProjectClick() {
     trackEvent('project_open', {
       projectId: project.id,
@@ -11,7 +11,7 @@ export default function ProjectTrack({ project, onSelect }) {
   }
 
   return (
-    <article className="project-track" onClick={handleProjectClick}>
+    <article className={`project-track ${className}`} onClick={handleProjectClick}>
       <span className="project-track__number">{project.number}</span>
 
       <div className="project-track__media">

@@ -26,13 +26,13 @@
   border-bottom: 1px solid var(--color-line);
   cursor: pointer;
   transition:
-    background var(--transition-fast),
-    transform var(--transition-fast);
+    background var(--duration-base) var(--ease-soft),
+    transform var(--duration-base) var(--ease-soft);
 }
 
 .project-track:hover {
   background: var(--color-surface-soft);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .project-track__number {
@@ -53,11 +53,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-base);
+  transition: transform var(--duration-base) var(--ease-soft);
 }
 
 .project-track:hover .project-track__media img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .project-track__content {
@@ -127,13 +127,14 @@
   display: grid;
   place-items: center;
   padding: var(--container-padding);
-  animation: overlayFade 220ms ease;
+  animation: overlaySlide var(--duration-fast) var(--ease-in-out);
 }
 
 .project-overlay__backdrop {
   position: absolute;
   inset: 0;
   background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(3px);
 }
 
 .project-overlay__panel {
@@ -147,7 +148,7 @@
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  animation: overlaySlide 260ms ease;
+  animation: overlayFade var(--duration-fast) var(--ease-in-out);
 }
 
 .project-overlay__close {
