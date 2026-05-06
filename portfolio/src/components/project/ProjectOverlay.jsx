@@ -6,19 +6,36 @@ export default function ProjectOverlay({ project, onClose }) {
     if (!project) return undefined
 
     function handleKeyDown(event) {
-        if (event.key === 'Escape') {
+      if (event.key === 'Escape') {
         onClose()
-        }
+      }
+    }
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth
+
+    const navbar = document.querySelector('.navbar')
+
+    document.body.style.overflow = 'hidden'
+    document.body.style.paddingRight = `${scrollbarWidth}px`
+
+    if (navbar) {
+      navbar.style.paddingRight = `${scrollbarWidth}px`
     }
 
     document.addEventListener('keydown', handleKeyDown)
-    document.body.style.overflow = 'hidden'
 
     return () => {
-        document.removeEventListener('keydown', handleKeyDown)
-        document.body.style.overflow = ''
+      document.body.style.overflow = ''
+      document.body.style.paddingRight = ''
+
+      if (navbar) {
+        navbar.style.paddingRight = ''
+      }
+
+      document.removeEventListener('keydown', handleKeyDown)
     }
-    }, [project, onClose])
+  }, [project, onClose])
 
     if (!project) return null
 

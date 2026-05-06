@@ -135,6 +135,31 @@ a:hover {
   letter-spacing: 0.08em;
 }
 
+.navbar__link {
+  position: relative;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.navbar__link:hover::after,
+.navbar__link.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
 
 @media (max-width: 760px) {
   .navbar__inner {

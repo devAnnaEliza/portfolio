@@ -23,6 +23,7 @@
 }
 
 .contact__link {
+  position: relative;
   font-size: 0.9rem;
   color: var(--color-text-muted);
   transition: color var(--transition-fast);
@@ -30,6 +31,26 @@
 
 .contact__link:hover {
   color: var(--color-text);
+}
+
+.contact__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.contact__link:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 /* MOBILE */
