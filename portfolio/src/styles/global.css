@@ -8,8 +8,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#root {
-  min-height: 100vh;
+:root {
+  --navbar-height: 4.5rem;
 }
 
 main {
@@ -22,7 +22,7 @@ main {
 }
 
 .section {
-  padding-block: var(--space-10);
+  padding-block: clamp(5rem, 10vw, 8rem);
 }
 
 .section-title {
@@ -61,6 +61,15 @@ main {
   color: var(--color-text);
 }
 
+a {
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+a:hover {
+  opacity: 0.85;
+}
 
 /* NAVBAR */
 
@@ -125,6 +134,7 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+
 
 @media (max-width: 760px) {
   .navbar__inner {

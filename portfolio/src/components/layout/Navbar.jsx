@@ -2,6 +2,7 @@ import { socialLinks } from '../../data/socialLinks'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
 const navLinks = [
+  { id: 'hero', label: 'Home', href: '#hero' },
   { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'projects', label: 'Projetos', href: '#projects' },
   { id: 'about', label: 'Sobre', href: '#about' },

@@ -6,32 +6,28 @@ export function useActiveSection(sectionIds = []) {
   useEffect(() => {
     if (!sectionIds.length) return undefined
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleSections = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+    function handleScroll() {
+      const scrollPosition = window.scrollY + window.innerHeight * 0.35
 
-        if (visibleSections.length > 0) {
-          setActiveSection(visibleSections[0].target.id)
-        }
-      },
-      {
-        rootMargin: '-35% 0px -45% 0px',
-        threshold: [0.2, 0.4, 0.6],
-      },
-    )
+      const currentSection = sectionIds.findLast((sectionId) => {
+        const section = document.getElementById(sectionId)
 
-    sectionIds.forEach((sectionId) => {
-      const section = document.getElementById(sectionId)
+        if (!section) return false
 
-      if (section) {
-        observer.observe(section)
+        return section.offsetTop <= scrollPosition
+      })
+
+      if (currentSection) {
+        setActiveSection(currentSection)
       }
-    })
+    }
+
+    handleScroll()
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
-      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [sectionIds])
 

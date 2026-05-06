@@ -27,7 +27,7 @@
   --space-9: 6rem;
   --space-10: 8rem;
 
-  --container-width: 1120px;
+  --container-width: 1080px;
   --container-padding: clamp(1.25rem, 4vw, 3rem);
 
   --radius-sm: 0.5rem;
@@ -40,4 +40,6 @@
 
   --z-navbar: 50;
   --z-overlay: 100;
+
+  --navbar-height: 4.5rem;
 }
