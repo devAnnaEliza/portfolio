@@ -2,13 +2,13 @@
   display: flex;
   align-items: center;
   min-height: 100vh;
-  padding-top: 4.5rem;
+  padding-top: var(--navbar-height);
 }
 
 .hero__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
 .hero__kicker {
