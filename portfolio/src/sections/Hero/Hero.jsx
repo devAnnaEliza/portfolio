@@ -16,7 +16,7 @@ export default function Hero() {
           Construindo aplicações com estrutura, clareza e identidade.
         </p>
 
-        <SoundLine className="hero__sound-line" reactive />
+        <SoundLine className="hero__sound-line"/>
       </div>
     </section>
   )

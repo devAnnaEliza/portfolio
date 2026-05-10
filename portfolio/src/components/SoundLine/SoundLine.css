@@ -1,14 +1,9 @@
 .sound-line {
   position: relative;
   width: 100%;
-  height: 90px;
+  height: 32px;
   overflow: visible;
   pointer-events: none;
-
-  --sound-intensity: 0;
-  --sound-opacity: calc(0.12 + (var(--sound-intensity) * 0.75));
-  --sound-blur: calc(4px - (var(--sound-intensity) * 2px));
-  --sound-width: calc(1px + (var(--sound-intensity) * 1px));
 }
 
 .sound-line svg {
@@ -18,94 +13,73 @@
 }
 
 .sound-line__base,
-.sound-line__wave {
+.sound-line__pulse {
   fill: none;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
 
 .sound-line__base {
-  stroke: var(--color-accent);
+  stroke: var(--color-line);
   stroke-width: 1;
-  opacity: 0;
+  opacity: 0.45;
 }
 
-.sound-line__wave {
+.sound-line__pulse {
   stroke: var(--color-accent);
-  stroke-width: var(--sound-width);
+  stroke-width: 1.2;
+  stroke-dasharray: 0 520;
+  stroke-dashoffset: 0;
   opacity: 0;
 
   filter:
-    blur(var(--sound-blur))
     drop-shadow(
-      0 0 calc(6px + (var(--sound-intensity) * 10px))
-      color-mix(in srgb, var(--color-accent) 44%, transparent)
+      0 0 4px
+      color-mix(in srgb, var(--color-accent) 50%, transparent)
+    )
+    drop-shadow(
+      0 0 12px
+      color-mix(in srgb, var(--color-accent) 34%, transparent)
     );
+
+  animation: soundLineHeartbeat 2.8s var(--ease-soft) infinite;
 }
 
-.sound-line__wave--soft {
-  stroke-width: calc(var(--sound-width) * 0.65);
-  opacity: 0;
+.sound-line__pulse--left,
+.sound-line__pulse--right {
+  animation-delay: 0s;
 }
 
-.sound-line--active .sound-line__wave {
-  opacity: var(--sound-opacity);
-  animation: soundLineWaveNoise 900ms ease-in-out infinite;
-}
+@keyframes soundLineHeartbeat {
+  0% {
+    opacity: 0;
+    stroke-dasharray: 0 560;
+  }
 
-.sound-line--active .sound-line__wave--soft {
-  opacity: calc(var(--sound-opacity) * 0.45);
-  animation-duration: 1300ms;
-  animation-delay: -260ms;
+  12% {
+    opacity: 0.85;
+  }
+
+  46% {
+    opacity: 0.75;
+    stroke-dasharray: 500 560;
+  }
+
+  72% {
+    opacity: 0;
+    stroke-dasharray: 500 560;
+  }
+
+  100% {
+    opacity: 0;
+    stroke-dasharray: 500 560;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sound-line__wave,
-  .sound-line--active .sound-line__wave--soft {
+  .sound-line__pulse {
     animation: none;
-    opacity: 0;
-  }
-}
-
-@keyframes soundLineContinuousNoise {
-  0% {
-    stroke-dasharray:
-      calc(120 + (var(--sound-intensity) * 160))
-      500;
-  }
-
-  50% {
-    stroke-dasharray:
-      calc(220 + (var(--sound-intensity) * 220))
-      500;
-  }
-
-  100% {
-    stroke-dasharray:
-      calc(140 + (var(--sound-intensity) * 180))
-      500;
-  }
-}
-
-@keyframes soundLineWaveNoise {
-  0% {
-    stroke-dasharray:
-      calc(40 + (var(--sound-intensity) * 70))
-      500;
-    stroke-dashoffset: 0;
-  }
-
-  45% {
-    stroke-dasharray:
-      calc(160 + (var(--sound-intensity) * 180))
-      500;
-    stroke-dashoffset: calc(-80px * var(--sound-intensity));
-  }
-
-  100% {
-    stroke-dasharray:
-      calc(70 + (var(--sound-intensity) * 110))
-      500;
-    stroke-dashoffset: calc(-160px * var(--sound-intensity));
+    opacity: 0.35;
+    stroke-dasharray: none;
   }
 }
