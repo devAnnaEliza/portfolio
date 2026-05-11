@@ -1,16 +1,16 @@
 :root {
   --duration-fast: 180ms;
-  --duration-base: 280ms;
-  --duration-slow: 520ms;
-  --duration-line: 7200ms;
+  --duration-base: 320ms;
+  --duration-slow: 680ms;
+  --duration-line: 9000ms;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --motion-distance-sm: 10px;
-  --motion-distance-md: 16px;
-  --motion-blur-sm: 4px;
+  --motion-distance-sm: 8px;
+  --motion-distance-md: 14px;
+  --motion-blur-sm: 3px;
 }
 
 @keyframes lineNoise {
@@ -43,8 +43,8 @@
   }
 
   50% {
-    opacity: 1;
-    transform: scale(1.08);
+    opacity: 0.72;
+    transform: scale(1.035);
   }
 }
 
@@ -147,6 +147,13 @@
   opacity: 0;
   transition: opacity var(--duration-base) var(--ease-soft);
   pointer-events: none;
+  background:
+    radial-gradient(
+      circle at center,
+      var(--glow-primary),
+      transparent 68%
+    );
+  filter: blur(18px);
 }
 
 .interactive-glow:hover::before,
