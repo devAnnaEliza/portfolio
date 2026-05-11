@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import './About.css'
 import { timeline } from '../../data/timeline'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 
 export default function About() {
+  const [activeTab, setActiveTab] = useState('anna')
   const {
     revealRef,
     revealClassName,
@@ -17,9 +19,62 @@ export default function About() {
       <div className="container about__inner">
         <div className={`about__header reveal-soft ${revealClassName}`}>
           <span className="section-kicker">Sobre</span>
-          <h2 className="section-title">Minha trajetória</h2>
+          <h2 className="section-title about__title">
+            <button
+              className={`about__title-trigger ${
+                activeTab === 'anna' ? 'about__title-trigger--active' : ''
+              }`}
+              onClick={() => setActiveTab('anna')}
+            >
+              Anna Eliza
+            </button>
+
+            <button
+              className={`about__title-trigger ${
+                activeTab === 'developer' ? 'about__title-trigger--active' : ''
+              }`}
+              onClick={() => setActiveTab('developer')}
+            >
+              Full Stack Developer
+            </button>
+          </h2>
         </div>
 
+        <div className="about__card">
+          <div className="about__card-noise" aria-hidden="true" />
+
+          {activeTab === 'anna' ? (
+            <>
+              <h3 className="about__card-title">
+                Além da programação
+              </h3>
+
+              <p className="about__card-text">
+                Sou movida por lógica, curiosidade e pela necessidade de entender o que existe 
+                por trás das coisas. Não me interessa apenas fazer funcionar — gosto de entender 
+                por que funciona. Fora do código, o dia passa por música, bateria, leituras, 
+                games e sem negociação — o Vasco. Muitas dessas referências acabam 
+                influenciando também minha forma de criar experiências, ritmo visual e interações.
+              </p>
+            </>
+          ) : (
+            <>
+              <h3 className="about__card-title">
+                Processo de desenvolvimento
+              </h3>
+
+              <p className="about__card-text">
+                Tenho mais prática com interfaces, mas meu objetivo é projetar sistemas 
+                completos. Gosto de explorar desde pequenos detalhes de interação até 
+                estruturas maiores funcionando de forma consistente. Estou construindo minha 
+                carreira com intenção: aprendendo continuamente, testando ideias e evoluindo 
+                com consistência. Prefiro compreender profundamente cada etapa do
+                desenvolvimento do que buscar atalhos.
+              </p>
+            </>
+          )}
+        </div>
+      
         <div className={`about__timeline stagger-group ${revealClassName}`}>
           <div className="about__line" />
 
@@ -38,33 +93,6 @@ export default function About() {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className={`about__blocks stagger-group ${revealClassName}`}>
-          <article className="about__block stagger-item">
-            <h3 className="about__block-title">
-              Anna Eliza desenvolvedora
-            </h3>
-
-            <p className="about__block-text">
-              Sou desenvolvedora Full Stack e gosto de construir aplicações
-              que unem estrutura, clareza e experiência. Minha trajetória vem
-              sendo formada por projetos reais, estudo contínuo e prática com
-              frontend, backend, banco de dados e cloud.
-            </p>
-          </article>
-
-          <article className="about__block stagger-item">
-            <h3 className="about__block-title">
-              Anna Eliza além da desenvolvedora
-            </h3>
-
-            <p className="about__block-text">
-              Fora do código, sou movida por música, arte, observação e
-              detalhes. Gosto de perceber ritmos, atmosferas e escolhas visuais
-              que mudam a forma como uma experiência é sentida.
-            </p>
-          </article>
         </div>
       </div>
     </section>
