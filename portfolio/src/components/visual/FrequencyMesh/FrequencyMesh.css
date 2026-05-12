@@ -1,0 +1,125 @@
+.frequency-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  opacity: var(--mesh-opacity, 0.7);
+}
+
+.frequency-mesh__field {
+  position: absolute;
+  inset: 0 -8%;
+
+  height: 100%;
+
+  transform: scale(1.08);
+  transform-origin: center;
+
+  animation: frequencyMeshFloat var(--mesh-duration, 18s) ease-in-out infinite;
+}
+
+.frequency-mesh__particle {
+  position: absolute;
+
+  left: var(--x);
+  top: var(--y);
+
+  width: var(--size);
+  height: var(--size);
+
+  border-radius: 999px;
+
+  opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1));
+
+  transform: translate(-50%, -50%);
+
+  background: var(--particle-color);
+
+  filter:
+    drop-shadow(
+      0 0 var(--mesh-glow-size, 8px)
+      var(--particle-glow)
+    );
+
+  animation: frequencyParticlePulse 4200ms ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.frequency-mesh__particle--orange {
+  --particle-color: var(--color-accent);
+  --particle-glow: var(--glow-primary);
+}
+
+.frequency-mesh__particle--violet {
+  --particle-color: #7F4DFF;
+  --particle-glow: rgba(127, 77, 255, 0.24);
+}
+
+.frequency-mesh--hero {
+  --mesh-opacity: 1;
+  --mesh-particle-opacity: 1;
+  --mesh-glow-size: 10px;
+  --mesh-duration: 22s;
+}
+
+.frequency-mesh--soft {
+  --mesh-opacity: 0.28;
+  --mesh-particle-opacity: 0.45;
+  --mesh-glow-size: 6px;
+  --mesh-duration: 24s;
+}
+
+.frequency-mesh--balanced {
+  --mesh-opacity: 0.56;
+  --mesh-particle-opacity: 0.65;
+  --mesh-glow-size: 8px;
+  --mesh-duration: 21s;
+}
+
+.frequency-mesh--contact {
+  --mesh-opacity: 0.82;
+  --mesh-particle-opacity: 0.8;
+  --mesh-glow-size: 10px;
+  --mesh-duration: 20s;
+}
+
+@keyframes frequencyMeshFloat {
+  0%,
+  100% {
+    transform: scale(1.08) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -1.4%, 0);
+  }
+}
+
+@keyframes frequencyParticlePulse {
+  0%,
+  100% {
+    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1) * 0.45);
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+
+  50% {
+    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1));
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@media (max-width: 760px) {
+  .frequency-mesh__field {
+    inset: auto -28% -8% -28%;
+    height: 68%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frequency-mesh__field,
+  .frequency-mesh__particle {
+    animation: none;
+  }
+}

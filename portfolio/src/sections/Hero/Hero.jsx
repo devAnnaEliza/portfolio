@@ -1,10 +1,13 @@
 import './Hero.css'
 
+import FrequencyMesh from '../../components/visual/FrequencyMesh/FrequencyMesh'
 import SoundLine from '../../components/SoundLine/SoundLine'
 
 export default function Hero() {
   return (
     <section className="hero section" id="hero">
+      <FrequencyMesh variant="hero" />
+
       <div className="container hero__inner hero__intro">
         <span className="hero__kicker">Full Stack Developer</span>
 
