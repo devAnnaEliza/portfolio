@@ -11,14 +11,14 @@
 
 .frequency-mesh__field {
   position: absolute;
-  inset: 0 -8%;
+  inset: -12% -16%;
 
   height: 100%;
 
-  transform: scale(1.08);
+  transform: scale(1.16);
   transform-origin: center;
 
-  animation: frequencyMeshFloat var(--mesh-duration, 18s) ease-in-out infinite;
+  animation: frequencyMeshDrift var(--mesh-duration, 18s) ease-in-out infinite;
 }
 
 .frequency-mesh__particle {
@@ -38,13 +38,13 @@
 
   background: var(--particle-color);
 
-  filter:
-    drop-shadow(
-      0 0 var(--mesh-glow-size, 8px)
-      var(--particle-glow)
-    );
+  box-shadow:
+    0 0 var(--mesh-glow-size, 8px)
+    var(--particle-glow);
 
-  animation: frequencyParticlePulse 4200ms ease-in-out infinite;
+  will-change: transform, opacity;
+
+  animation: frequencyParticleWave 5200ms ease-in-out infinite;
   animation-delay: var(--delay);
 }
 
@@ -61,8 +61,8 @@
 .frequency-mesh--hero {
   --mesh-opacity: 1;
   --mesh-particle-opacity: 1;
-  --mesh-glow-size: 10px;
-  --mesh-duration: 22s;
+  --mesh-glow-size: 6px;
+  --mesh-duration: 28s;
 }
 
 .frequency-mesh--soft {
@@ -86,27 +86,41 @@
   --mesh-duration: 20s;
 }
 
-@keyframes frequencyMeshFloat {
+@keyframes frequencyMeshDrift {
   0%,
   100% {
     transform: scale(1.08) translate3d(0, 0, 0);
   }
 
   50% {
-    transform: scale(1.1) translate3d(-1.2%, -1.4%, 0);
+    transform: scale(1.09) translate3d(-1%, -1%, 0);
   }
 }
 
-@keyframes frequencyParticlePulse {
+@keyframes frequencyParticleWave {
   0%,
   100% {
-    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1) * 0.45);
-    transform: translate(-50%, -50%) scale(0.82);
+    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1) * 0.32);
+    transform:
+      translate(-50%, -50%)
+      translateY(0)
+      scale(0.82);
   }
 
-  50% {
+  35% {
     opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1));
-    transform: translate(-50%, -50%) scale(1.08);
+    transform:
+      translate(-50%, -50%)
+      translateY(-4px)
+      scale(1.08);
+  }
+
+  65% {
+    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1) * 0.62);
+    transform:
+      translate(-50%, -50%)
+      translateY(2px)
+      scale(0.96);
   }
 }
 
