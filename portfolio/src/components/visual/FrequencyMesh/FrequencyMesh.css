@@ -1,139 +1,164 @@
 .frequency-mesh {
   position: absolute;
   inset: 0;
-  z-index: 0;
-
   overflow: hidden;
   pointer-events: none;
-
-  opacity: var(--mesh-opacity, 0.7);
+  z-index: 0;
+  opacity: 1;
 }
 
-.frequency-mesh__field {
+.frequency-mesh__filters {
   position: absolute;
-  inset: -12% -16%;
-
-  height: 100%;
-
-  transform: scale(1.16);
-  transform-origin: center;
-
-  animation: frequencyMeshDrift var(--mesh-duration, 18s) ease-in-out infinite;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
-.frequency-mesh__particle {
+.frequency-mesh__layer,
+.frequency-mesh__glow {
   position: absolute;
-
-  left: var(--x);
-  top: var(--y);
-
-  width: var(--size);
-  height: var(--size);
-
-  border-radius: 999px;
-
-  opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1));
-
-  transform: translate(-50%, -50%);
-
-  background: var(--particle-color);
-
-  box-shadow:
-    0 0 var(--mesh-glow-size, 8px)
-    var(--particle-glow);
-
-  will-change: transform, opacity;
-
-  animation: frequencyParticleWave 5200ms ease-in-out infinite;
-  animation-delay: var(--delay);
+  inset: -14%;
+  transform: translate3d(0, 0, 0);
 }
 
-.frequency-mesh__particle--orange {
-  --particle-color: var(--color-accent);
-  --particle-glow: var(--glow-primary);
+.frequency-mesh__layer {
+  opacity: 0.72;
+  filter: url("#frequency-mesh-warp");
+
+  mask-image:
+    radial-gradient(
+      ellipse at 76% 52%,
+      rgba(0, 0, 0, 1) 0 28%,
+      rgba(0, 0, 0, 0.92) 42%,
+      rgba(0, 0, 0, 0.55) 58%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse at 62% 48%,
+      rgba(0, 0, 0, 0.8) 0 22%,
+      transparent 74%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.28) 16%,
+      rgba(0, 0, 0, 0.92) 34%,
+      black 56%,
+      black 100%
+    );
+
+  mask-blend-mode: screen;
 }
 
-.frequency-mesh__particle--violet {
-  --particle-color: #7F4DFF;
-  --particle-glow: rgba(127, 77, 255, 0.24);
+.frequency-mesh__layer--primary {
+  background:
+    radial-gradient(circle, rgba(241, 102, 35, 0.84) 0 1px, transparent 1.8px) 0 0 / 37px 29px,
+    radial-gradient(circle, rgba(245, 241, 234, 0.52) 0 0.9px, transparent 1.7px) 21px 17px / 61px 41px,
+    radial-gradient(circle, rgba(241, 102, 35, 0.28) 0 0.8px, transparent 1.6px) 11px 9px / 83px 53px;
+}
+
+.frequency-mesh__layer--secondary {
+  background:
+    radial-gradient(circle, rgba(38, 34, 98, 0.9) 0 1px, transparent 1.8px) 0 0 / 44px 30px,
+    radial-gradient(circle, rgba(91, 102, 255, 0.36) 0 0.8px, transparent 1.7px) 22px 15px / 68px 38px;
+  opacity: 0.52;
+  filter: blur(0.2px);
+  transform: rotate(-13deg) translate3d(2%, 18%, 0) scale(1.35, 0.75);
+  animation: frequencyMeshWaveSecondary 24s ease-in-out infinite alternate;
+}
+
+.frequency-mesh__layer--depth {
+  background:
+    radial-gradient(circle, rgba(245, 241, 234, 0.2) 0 0.7px, transparent 1.5px) 0 0 / 30px 22px,
+    radial-gradient(circle, rgba(241, 102, 35, 0.22) 0 0.8px, transparent 1.6px) 15px 11px / 72px 42px;
+  opacity: 0.34;
+  filter: blur(0.45px);
+  transform: rotate(-9deg) translate3d(-2%, 27%, 0) scale(1.55, 0.68);
+  animation: frequencyMeshWaveDepth 30s ease-in-out infinite alternate;
+}
+
+.frequency-mesh__glow {
+  inset: -18%;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(241, 102, 35, 0.18), transparent 32%),
+    radial-gradient(circle at 80% 56%, rgba(38, 34, 98, 0.34), transparent 44%),
+    radial-gradient(circle at 58% 66%, rgba(245, 241, 234, 0.07), transparent 34%);
+  filter: blur(34px);
+  opacity: 0.68;
+  animation: frequencyMeshGlow 22s ease-in-out infinite alternate;
 }
 
 .frequency-mesh--hero {
-  --mesh-opacity: 1;
-  --mesh-particle-opacity: 1;
-  --mesh-glow-size: 6px;
-  --mesh-duration: 28s;
-}
-
-.frequency-mesh--soft {
-  --mesh-opacity: 0.28;
-  --mesh-particle-opacity: 0.45;
-  --mesh-glow-size: 6px;
-  --mesh-duration: 24s;
-}
-
-.frequency-mesh--balanced {
-  --mesh-opacity: 0.56;
-  --mesh-particle-opacity: 0.65;
-  --mesh-glow-size: 8px;
-  --mesh-duration: 21s;
+  opacity: 1;
 }
 
 .frequency-mesh--contact {
-  --mesh-opacity: 0.82;
-  --mesh-particle-opacity: 0.8;
-  --mesh-glow-size: 10px;
-  --mesh-duration: 20s;
+  opacity: 0.9;
 }
 
-@keyframes frequencyMeshDrift {
-  0%,
-  100% {
-    transform: scale(1.08) translate3d(0, 0, 0);
-  }
-
-  50% {
-    transform: scale(1.09) translate3d(-1%, -1%, 0);
-  }
+.frequency-mesh--balanced {
+  opacity: 0.55;
 }
 
-@keyframes frequencyParticleWave {
-  0%,
-  100% {
-    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1) * 0.32);
-    transform:
-      translate(-50%, -50%)
-      translateY(0)
-      scale(0.82);
+.frequency-mesh--soft {
+  opacity: 0.32;
+}
+
+.frequency-mesh--soft .frequency-mesh__layer {
+  opacity: 0.4;
+}
+
+.frequency-mesh--balanced .frequency-mesh__layer {
+  opacity: 0.55;
+}
+
+.frequency-mesh--contact .frequency-mesh__layer {
+  opacity: 0.66;
+}
+
+@keyframes frequencyMeshWavePrimary {
+  from {
+    transform: rotate(-11deg) translate3d(3%, 10%, 0) scale(1.2, 0.82);
   }
 
-  35% {
-    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1));
-    transform:
-      translate(-50%, -50%)
-      translateY(-4px)
-      scale(1.08);
-  }
-
-  65% {
-    opacity: calc(var(--opacity) * var(--mesh-particle-opacity, 1) * 0.62);
-    transform:
-      translate(-50%, -50%)
-      translateY(2px)
-      scale(0.96);
+  to {
+    transform: rotate(-10deg) translate3d(4.5%, 7%, 0) scale(1.24, 0.86);
   }
 }
 
-@media (max-width: 760px) {
-  .frequency-mesh__field {
-    inset: auto -28% -8% -28%;
-    height: 68%;
+@keyframes frequencyMeshWaveSecondary {
+  from {
+    transform: rotate(-13deg) translate3d(2%, 19%, 0) scale(1.32, 0.75);
+  }
+
+  to {
+    transform: rotate(-12deg) translate3d(3.5%, 15%, 0) scale(1.38, 0.8);
+  }
+}
+
+@keyframes frequencyMeshWaveDepth {
+  from {
+    transform: rotate(-9deg) translate3d(-2%, 28%, 0) scale(1.52, 0.68);
+  }
+
+  to {
+    transform: rotate(-8deg) translate3d(0%, 24%, 0) scale(1.58, 0.72);
+  }
+}
+
+@keyframes frequencyMeshGlow {
+  from {
+    transform: translate3d(-1%, 1%, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(1%, -1%, 0) scale(1.035);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .frequency-mesh__field,
-  .frequency-mesh__particle {
+  .frequency-mesh__layer,
+  .frequency-mesh__glow {
     animation: none;
   }
 }
