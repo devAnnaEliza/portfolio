@@ -1,37 +1,100 @@
 import './Skills.css'
-import { getSkills } from '../../services/skillService'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
+
+const skillCollections = [
+  {
+    category: 'Hard Skills',
+    title: 'Frontend Collection',
+    tracks: [
+      'React',
+      'JavaScript',
+      'Vite',
+      'CSS',
+      'Responsive Design',
+    ],
+  },
+  {
+    category: 'Hard Skills',
+    title: 'Backend Collection',
+    tracks: [
+      'FastAPI',
+      'Node.js',
+      'PostgreSQL',
+      'REST APIs',
+      'Authentication',
+    ],
+  },
+  {
+    category: 'Soft Skills',
+    title: 'Human Side EP',
+    tracks: [
+      'Comunicação',
+      'Organização',
+      'Criatividade',
+      'Pensamento Sistêmico',
+      'Adaptabilidade',
+    ],
+  },
+]
 
 export default function Skills() {
-  const skills = getSkills()
-  const { revealRef, revealClassName } = useScrollReveal({ once: false })
-
   return (
-    <section
-      ref={revealRef}
-      className={`skills section reveal ${revealClassName}`}
-      id="skills"
-    >
-      <div className="container skills__inner">
-        <div className="skills__header">
-          <span className="section-kicker">Skills</span>
-          <h2 className="section-title">Skills</h2>
-        </div>
+    <section className="skills section" id="skills">
+      <div className="container skills__layout">
+        <aside className="skills__rail" aria-hidden="true">
+          <span className="skills__rail-text">
+            developer · systems thinker
+          </span>
+        </aside>
 
-        <div className={`skills__grid stagger-group ${revealClassName}`}>
-          {skills.map((group) => (
-            <div className="skills__group stagger-item" key={group.category}>
-              <h3 className="skills__category">{group.category}</h3>
+        <div className="skills__content">
+          <div className="skills__intro">
+            <span className="skills__label">collections</span>
 
-              <ul className="skills__list">
-                {group.items.map((item) => (
-                  <li className="skills__item" key={item}>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            <h2 className="skills__title">
+              conhecimento organizado
+              <span>como pequenas faixas</span>
+            </h2>
+          </div>
+
+          <div className="skills__grid">
+            {skillCollections.map((collection) => (
+              <article
+                key={collection.title}
+                className="skills__album"
+              >
+                <div className="skills__album-top">
+                  <span className="skills__album-category">
+                    {collection.category}
+                  </span>
+
+                  <span className="skills__album-volume">
+                    side a
+                  </span>
+                </div>
+
+                <h3 className="skills__album-title">
+                  {collection.title}
+                </h3>
+
+                <ol className="skills__tracks">
+                  {collection.tracks.map((track, index) => (
+                    <li
+                      key={track}
+                      className="skills__track"
+                    >
+                      <span className="skills__track-number">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+
+                      <span className="skills__track-name">
+                        {track}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

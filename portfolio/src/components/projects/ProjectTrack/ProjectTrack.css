@@ -1,0 +1,157 @@
+.project-track {
+  width: 100%;
+  min-height: 4.35rem;
+
+  display: grid;
+  grid-template-columns: 2.25rem 2.4rem minmax(13rem, 1fr) minmax(14rem, 0.7fr) 3rem 5.5rem 1rem;
+  gap: 1rem;
+  align-items: center;
+
+  padding: 0.8rem 1rem;
+
+  border: 0;
+  border-bottom: 1px solid rgba(23, 41, 39, 0.1);
+  background: transparent;
+
+  color: var(--color-text);
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.project-track:hover,
+.project-track.is-active {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(166, 95, 60, 0.1),
+      rgba(255, 255, 255, 0.2)
+    );
+}
+
+.project-track:hover {
+  transform: translateX(0.15rem);
+}
+
+.project-track__number,
+.project-track__type,
+.project-track__duration {
+  color: var(--color-text-soft);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+}
+
+.project-track__play {
+  width: 2rem;
+  height: 2rem;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(23, 41, 39, 0.34);
+  border-radius: 50%;
+
+  color: var(--color-text);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.project-track.is-active .project-track__play {
+  background: var(--color-text);
+  color: var(--color-surface);
+}
+
+.project-track__content {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.project-track__title {
+  display: block;
+  color: var(--color-text);
+  font-size: 0.96rem;
+  line-height: 1.1;
+}
+
+.project-track__type {
+  display: block;
+  letter-spacing: 0.02em;
+}
+
+.project-track__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.project-track__stack span {
+  color: var(--color-text-muted);
+  font-size: 0.66rem;
+}
+
+.project-track__wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.project-track__wave span {
+  width: 1px;
+  background: var(--color-text-soft);
+}
+
+.project-track__wave span:nth-child(1) {
+  height: 0.4rem;
+}
+
+.project-track__wave span:nth-child(2) {
+  height: 0.8rem;
+}
+
+.project-track__wave span:nth-child(3) {
+  height: 1.2rem;
+  background: var(--color-accent);
+}
+
+.project-track__wave span:nth-child(4) {
+  height: 0.7rem;
+}
+
+.project-track__wave span:nth-child(5) {
+  height: 0.95rem;
+}
+
+.project-track__menu {
+  color: var(--color-text-soft);
+  font-size: 1rem;
+}
+
+@media (max-width: 980px) {
+  .project-track {
+    grid-template-columns: 2rem 2.4rem minmax(0, 1fr) 3rem;
+  }
+
+  .project-track__stack,
+  .project-track__wave,
+  .project-track__menu {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .project-track {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .project-track__play,
+  .project-track__duration {
+    display: none;
+  }
+}

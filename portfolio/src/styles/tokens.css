@@ -1,58 +1,28 @@
 :root {
-  --color-bg: #EEE7D8;
-  --color-bg-secondary: #E4DAC8;
-
-  --color-surface: #F6EFE3;
-  --color-surface-soft: #DED2BE;
+  --color-bg: #eee7d8;
+  --color-bg-soft: #e4dac8;
+  --color-surface: #f7f1e6;
 
   --color-text: #172927;
-  --color-text-muted: #5F645D;
-  --color-text-subtle: #8A8377;
+  --color-text-muted: #5f645d;
+  --color-text-soft: #8a8377;
 
-  --color-line: rgba(23, 41, 39, 0.12);
-  --color-line-strong: rgba(23, 41, 39, 0.22);
+  --color-accent: #a65f3c;
+  --color-accent-dark: #7d442b;
 
-  --color-accent: #A65F3C;
-  --color-accent-secondary: #1F4A45;
+  --color-green: #1f4a45;
+  --color-line: rgba(23, 41, 39, 0.14);
 
-  --color-accent-soft: rgba(166, 95, 60, 0.12);
-
-  --glow-primary: rgba(166, 95, 60, 0.14);
-  --glow-secondary: rgba(31, 74, 69, 0.10);
-
-  --shadow-soft:
-    0 12px 30px rgba(23, 41, 39, 0.04);
-
-  --shadow-glow:
-    0 0 24px rgba(166, 95, 60, 0.05);
-
-  --font-display: 'TAN Mon Cheri', serif;
-  --font-base: 'Didact Gothic', sans-serif;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4rem;
-  --space-9: 6rem;
-  --space-10: 8rem;
+  --font-display: "TAN Mon Cheri", serif;
+  --font-base: "Didact Gothic", sans-serif;
 
   --container-width: 1180px;
   --container-padding: clamp(1.25rem, 4vw, 3rem);
 
-  --radius-sm: 0.5rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
+  --navbar-height: 4.5rem;
 
   --transition-fast: 160ms ease;
   --transition-base: 240ms ease;
-  --transition-slow: 420ms ease;
 
   --z-navbar: 50;
-  --z-overlay: 100;
-
-  --navbar-height: 4.5rem;
 }

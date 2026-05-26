@@ -1,53 +1,55 @@
 import './Contact.css'
-import SoundLine from '../../components/SoundLine/SoundLine'
-import { socialLinks } from '../../data/socialLinks'
-import { trackEvent } from '../../services/analyticsService'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
+
+const contactLinks = [
+  {
+    label: 'Email',
+    icon: '✉',
+    href: 'mailto:annaelizadev@gmail.com',
+  },
+  {
+    label: 'GitHub',
+    icon: 'GH',
+    href: 'https://github.com/devAnnaEliza',
+  },
+  {
+    label: 'LinkedIn',
+    icon: 'IN',
+    href: 'https://www.linkedin.com/in/annaelizadev/',
+  },
+]
 
 export default function Contact() {
-  const {
-    revealRef,
-    revealClassName,
-  } = useScrollReveal({ once: false })
-
-  function handleClick(linkId) {
-    trackEvent('contact_click', { type: linkId })
-  }
-
   return (
-    <section
-      ref={revealRef}
-      className="contact section"
-      id="contact"
-    >
-      <div className={`container contact__inner reveal ${revealClassName}`}>
-        <div className={`contact__header reveal-soft ${revealClassName}`}>
-          <span className="section-kicker">Contato</span>
-          <h2 className="section-title">Contato</h2>
+    <footer className="contact" id="contact">
+      <div className="container contact__layout">
+        <div className="contact__heading">
+          <span className="contact__label">contact</span>
+
+          <h2 className="contact__title">
+            vamos criar algo com sentido?
+          </h2>
         </div>
 
-        <p className={`contact__text reveal-soft ${revealClassName}`}>
-          Aberta a novas oportunidades e projetos. Vamos conversar.
-        </p>
-
-        <div className={`contact__links stagger-group ${revealClassName}`}>
-          {socialLinks.map((link) => (
+        <nav className="contact__links" aria-label="Links de contato">
+          {contactLinks.map((link) => (
             <a
-              key={link.id}
+              key={link.label}
+              className="contact__link"
               href={link.href}
-              target={link.id === 'email' ? undefined : '_blank'}
-              rel={link.id === 'email' ? undefined : 'noreferrer'}
-              className="contact__link stagger-item"
-              onClick={() => handleClick(link.id)}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+              aria-label={link.label}
             >
-              {link.label}
+              <span>{link.icon}</span>
             </a>
           ))}
-        </div>
+        </nav>
 
-        <SoundLine variant="contact" className="contact__sound-line" />
-        
+        <div className="contact__meta">
+          <span>Anna Eliza</span>
+          <span>Portfolio 2026</span>
+        </div>
       </div>
-    </section>
+    </footer>
   )
 }

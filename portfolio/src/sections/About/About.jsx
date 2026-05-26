@@ -1,99 +1,88 @@
-import { useState } from 'react'
 import './About.css'
-import { timeline } from '../../data/timeline'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
+
+const developerTracks = [
+  'Full Stack Development',
+  'Clean Code',
+  'Interface Design',
+  'System Thinking',
+  'Performance',
+]
+
+const personalTracks = [
+  { symbol: '♪', label: 'música & bateria' },
+  { symbol: '◎', label: 'leitura & escrita' },
+  { symbol: '▶', label: 'filmes & séries' },
+  { symbol: '◈', label: 'true crime' },
+  { symbol: '◉', label: 'games' },
+  { symbol: '〜', label: 'praia' },
+  { symbol: '⬡', label: 'Vasco da Gama', highlight: true },
+]
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState('anna')
-  const {
-    revealRef,
-    revealClassName,
-  } = useScrollReveal({ once: false })
-
   return (
-    <section
-      ref={revealRef}
-      className={`about section reveal ${revealClassName}`}
-      id="about"
-    >
-      <div className="container about__inner">
-        <div className={`about__header reveal-soft ${revealClassName}`}>
-          <span className="section-kicker">Sobre</span>
-          <h2 className="section-title about__title">
-            <button
-              className={`about__title-trigger ${
-                activeTab === 'anna' ? 'about__title-trigger--active' : ''
-              }`}
-              onClick={() => setActiveTab('anna')}
-            >
-              Anna Eliza
-            </button>
+    <section className="about section" id="about">
+      <div className="container about__layout">
+        <div className="about__content">
+          <span className="about__label">about me</span>
 
-            <button
-              className={`about__title-trigger ${
-                activeTab === 'developer' ? 'about__title-trigger--active' : ''
-              }`}
-              onClick={() => setActiveTab('developer')}
-            >
-              Full Stack Developer
-            </button>
+          <h2 className="about__title">
+            entre lógica,
+            <span>repertório e criação</span>
           </h2>
-        </div>
 
-        <div className="about__card">
-          <div className="about__card-noise" aria-hidden="true" />
+          <div className="about__text">
+            <p>
+              Sou uma pessoa curiosa, observadora e movida por tudo que mistura
+              criatividade, lógica e sensibilidade. Gosto de entender como as
+              coisas funcionam, mas também de perceber os detalhes que fazem uma
+              experiência ser memorável.
+            </p>
 
-          {activeTab === 'anna' ? (
-            <>
-              <h3 className="about__card-title">
-                Além da programação
-              </h3>
-
-              <p className="about__card-text">
-                Sou movida por lógica, curiosidade e pela necessidade de entender o que existe 
-                por trás das coisas. Não me interessa apenas fazer funcionar — gosto de entender 
-                por que funciona. Fora do código, o dia passa por música, bateria, leituras, 
-                games e sem negociação — o Vasco. Muitas dessas referências acabam 
-                influenciando também minha forma de criar experiências, ritmo visual e interações.
-              </p>
-            </>
-          ) : (
-            <>
-              <h3 className="about__card-title">
-                Processo de desenvolvimento
-              </h3>
-
-              <p className="about__card-text">
-                Tenho mais prática com interfaces, mas meu objetivo é projetar sistemas 
-                completos. Gosto de explorar desde pequenos detalhes de interação até 
-                estruturas maiores funcionando de forma consistente. Estou construindo minha 
-                carreira com intenção: aprendendo continuamente, testando ideias e evoluindo 
-                com consistência. Prefiro compreender profundamente cada etapa do
-                desenvolvimento do que buscar atalhos.
-              </p>
-            </>
-          )}
-        </div>
-      
-        <div className={`about__timeline stagger-group ${revealClassName}`}>
-          <div className="about__line" />
-
-          <div className="about__points">
-            {timeline.map((item) => (
-              <div className="about__point stagger-item" key={item.year}>
-                <span className="about__dot soft-pulse" />
-
-                <div className="about__content">
-                  <span className="about__year">{item.year}</span>
-
-                  <span className="about__label">
-                    {item.label}
-                  </span>
-                </div>
-              </div>
-            ))}
+            <p>
+              Meu jeito de criar passa muito pelo que consumo, escuto, assisto,
+              leio e observo. Esse repertório pessoal também influencia a forma
+              como penso interfaces, projetos e soluções.
+            </p>
           </div>
         </div>
+
+        <aside className="about__vinyl" aria-label="Faixas sobre Anna">
+          <div className="about__side">
+            <div className="about__side-header">
+              <span>developer tracks</span>
+              <span>side a</span>
+            </div>
+
+            <ol className="about__track-list">
+              {developerTracks.map((track, index) => (
+                <li key={track} className="about__track">
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{track}</strong>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="about__side about__side--personal">
+            <div className="about__side-header">
+              <span>personal tracks</span>
+              <span>side b</span>
+            </div>
+
+            <ol className="about__track-list">
+              {personalTracks.map((track, index) => (
+                <li
+                  key={track.label}
+                  className={`about__track ${track.highlight ? 'is-highlight' : ''}`}
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <i aria-hidden="true">{track.symbol}</i>
+                  <strong>{track.label}</strong>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </aside>
       </div>
     </section>
   )

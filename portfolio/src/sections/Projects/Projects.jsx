@@ -1,53 +1,47 @@
-import { useState } from 'react'
-import { getProjects } from '../../services/projectService'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
+import { projects } from '../../data/projects'
+import { useActiveProject } from '../../hooks/useActiveProject'
+
+import NowPlaying from '../../components/projects/NowPlaying/NowPlaying'
+import Playlist from '../../components/projects/Playlist/Playlist'
 
 import './Projects.css'
 
-import ProjectOverlay from '../../components/project/ProjectOverlay'
-import ProjectTrack from '../../components/project/ProjectTrack'
-
 export default function Projects() {
-  const projects = getProjects()
-  const [selectedProject, setSelectedProject] = useState(null)
   const {
-    revealRef,
-    revealClassName,
-  } = useScrollReveal({ once: false })
-
-  function handleProjectSelect(project) {
-    setSelectedProject(project)
-  }
-
-  function handleOverlayClose() {
-    setSelectedProject(null)
-  }
+    activeProject,
+    activeProjectId,
+    selectProject,
+  } = useActiveProject(projects)
 
   return (
-    <section 
-      ref={revealRef}
-      className="projects section"
-      id="projects"
-    >
-      <div className={`container projects__inner reveal ${revealClassName}`}>
+    <section className="projects section" id="projects">
+      <div className="container projects__layout">
         <div className="projects__header">
-          <span className="section-kicker">Projetos</span>
-          <h2 className="section-title">Projetos</h2>
+          <div>
+            <span className="projects__label">playlist</span>
+
+            <h2 className="projects__title">
+              projetos em destaque
+            </h2>
+          </div>
+
+          <span className="projects__hint">
+            selecione uma faixa para ouvir →
+          </span>
         </div>
 
-        <div className={`projects__list stagger-group ${revealClassName}`}>
-          {projects.map((project) => (
-            <ProjectTrack
-              project={project}
-              key={project.id}
-              onSelect={handleProjectSelect}
-              className="stagger-item"
-            />
-          ))}
+        <div className={`projects__stage ${activeProject ? 'has-active-project' : ''}`}>
+          <Playlist
+            projects={projects}
+            activeProjectId={activeProjectId}
+            onSelectProject={selectProject}
+          />
+
+          {activeProject && (
+            <NowPlaying project={activeProject} />
+          )}
         </div>
       </div>
-
-      <ProjectOverlay project={selectedProject} onClose={handleOverlayClose} />
     </section>
   )
 }
