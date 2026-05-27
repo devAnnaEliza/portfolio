@@ -1,19 +1,17 @@
-import "./Hero.css";
+import './Hero.css'
 
 export default function Hero() {
   return (
     <section className="hero" id="hero">
-      <div className="hero__side" aria-hidden="true">
-        <span className="hero__side-line" />
-        <span className="hero__side-dot" />
-        <span className="hero__side-volume">vol. 01</span>
-      </div>
-
       <div className="hero__page-line" aria-hidden="true" />
 
       <div className="container hero__layout">
-        <div className="hero__rail-spacer" aria-hidden="true" />
-        
+        <aside className="hero__rail" aria-hidden="true">
+          <span className="hero__rail-line" />
+          <span className="hero__rail-dot" />
+          <span className="hero__rail-volume">vol. 01</span>
+        </aside>
+
         <div className="hero__content">
           <h1 className="hero__title">
             Anna
@@ -22,9 +20,8 @@ export default function Hero() {
 
           <p className="hero__script">
             transformo ideias
-            <span>em experiências</span>
-            <span>digitais que conectam</span>
-            <span>pessoas.</span>
+            <span>em experiências digitais</span>
+            <span>que conectam pessoas.</span>
           </p>
 
           <p className="hero__description">
@@ -36,6 +33,10 @@ export default function Hero() {
             <a className="hero__primary-link" href="#projects">
               conheça meus projetos
               <span aria-hidden="true">→</span>
+            </a>
+
+            <a className="hero__secondary-link" href="#about">
+              sobre mim
             </a>
           </div>
         </div>
@@ -63,5 +64,5 @@ export default function Hero() {
         </div>
       </div>
     </section>
-  );
+  )
 }

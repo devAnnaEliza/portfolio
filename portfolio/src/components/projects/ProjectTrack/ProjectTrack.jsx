@@ -1,69 +1,56 @@
-import "./ProjectTrack.css";
+import './ProjectTrack.css'
 
-export default function ProjectTrack({ project, isActive, onClick }) {
-  const hasMedia = Boolean(project.media?.src);
-  const hasLinks = Boolean(project.demoUrl || project.githubUrl);
-
+export default function ProjectTrack({
+  project,
+  isActive,
+  onSelect,
+}) {
   return (
-    <article className={`project-track ${isActive ? "is-active" : ""}`}>
-      <button className="project-track__summary" type="button" onClick={onClick}>
-        <span className="project-track__number">{project.number}</span>
+    <button
+      className={`project-track ${isActive ? 'is-active' : ''}`}
+      type="button"
+      onClick={onSelect}
+      aria-expanded={isActive}
+    >
+      <span className="project-track__number">
+        {project.number}
+      </span>
 
-        <span className="project-track__content">
-          <span className="project-track__title">{project.title}</span>
-          <span className="project-track__type">{project.type}</span>
+      <span className="project-track__play" aria-hidden="true">
+        ▶
+      </span>
+
+      <span className="project-track__content">
+        <span className="project-track__title">
+          {project.title}
         </span>
 
-        <span className="project-track__stack" aria-label="Tecnologias">
-          {project.stack.map((technology) => (
-            <span key={technology}>{technology}</span>
-          ))}
+        <span className="project-track__type">
+          {project.type}
         </span>
+      </span>
 
-        <span className="project-track__action" aria-hidden="true">
-          {isActive ? "−" : "+"}
-        </span>
-      </button>
+      <span className="project-track__stack">
+        {project.stack.map((item) => (
+          <span key={item}>{item}</span>
+        ))}
+      </span>
 
-      {isActive && (
-        <div className="project-track__details">
-          <div className="project-track__details-content">
-            <span className="project-track__eyebrow">
-              now playing / {project.year}
-            </span>
+      <span className="project-track__duration">
+        {project.duration}
+      </span>
 
-            <p className="project-track__description">{project.description}</p>
+      <span className="project-track__wave" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </span>
 
-            {hasLinks && (
-              <div className="project-track__links">
-                {project.demoUrl && (
-                  <a href={project.demoUrl} target="_blank" rel="noreferrer">
-                    Demo
-                  </a>
-                )}
-
-                {project.githubUrl && (
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                    GitHub
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-
-          <div className="project-track__media">
-            {hasMedia && project.media.type === "video" && (
-              <video src={project.media.src} autoPlay muted loop playsInline />
-            )}
-
-            {hasMedia && project.media.type === "image" && (
-              <img src={project.media.src} alt={project.media.alt} />
-            )}
-
-            {!hasMedia && <span>media preview</span>}
-          </div>
-        </div>
-      )}
-    </article>
-  );
+      <span className="project-track__menu" aria-hidden="true">
+        ⋮
+      </span>
+    </button>
+  )
 }

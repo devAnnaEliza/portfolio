@@ -1,23 +1,19 @@
-import "./Navbar.css";
+import './Navbar.css'
 
 const navigation = [
   {
-    label: "Skills",
-    href: "#skills",
+    label: 'Projects',
+    href: '#projects',
   },
   {
-    label: "Projects",
-    href: "#projects",
+    label: 'About',
+    href: '#about',
   },
   {
-    label: "About",
-    href: "#about",
+    label: 'Contact',
+    href: '#contact',
   },
-  {
-    label: "Contact",
-    href: "#contact",
-  },
-];
+]
 
 export default function Navbar() {
   return (
@@ -29,12 +25,16 @@ export default function Navbar() {
 
         <nav className="navbar__nav" aria-label="Primary">
           {navigation.map((item) => (
-            <a key={item.href} className="navbar__link" href={item.href}>
+            <a
+              key={item.href}
+              className="navbar__link"
+              href={item.href}
+            >
               {item.label}
             </a>
           ))}
         </nav>
       </div>
     </header>
-  );
+  )
 }
