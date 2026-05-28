@@ -1,36 +1,48 @@
 .navbar {
+  --navbar-side-width: clamp(4.6rem, 7vw, 7.2rem);
+
   position: fixed;
   inset: 0 0 auto 0;
   z-index: var(--z-navbar);
-  height: var(--navbar-height);
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  height: 4.2rem;
+  background: color-mix(in srgb, var(--color-bg) 84%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(23, 41, 39, 0.05);
 }
 
 .navbar__inner {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .navbar__brand {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--navbar-side-width);
+  height: 4.2rem;
+  display: grid;
+  place-items: center;
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: 1.65rem;
-  letter-spacing: -0.08em;
+  font-size: 1.72rem;
+  line-height: 1;
+  letter-spacing: -0.085em;
 }
 
 .navbar__nav {
   display: flex;
   align-items: center;
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  gap: clamp(1rem, 2vw, 2rem);
 }
 
 .navbar__link {
+  position: relative;
   color: var(--color-text-muted);
-  font-size: 0.66rem;
+  font-size: 0.58rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   opacity: 0.78;
@@ -39,22 +51,52 @@
     opacity var(--transition-base);
 }
 
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.28rem;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
 .navbar__link:hover {
   color: var(--color-text);
   opacity: 1;
 }
 
-@media (max-width: 760px) {
+.navbar__link:hover::after {
+  transform: scaleX(1);
+}
+
+@media (max-width: 920px) {
+  .navbar {
+    height: 4rem;
+  }
+
+  .navbar__inner {
+    justify-content: space-between;
+  }
+
   .navbar__brand {
-    font-size: 1.4rem;
+    position: static;
+    width: auto;
+    height: auto;
+    font-size: 1.45rem;
   }
 
   .navbar__nav {
     gap: 0.9rem;
   }
+}
 
+@media (max-width: 620px) {
   .navbar__link {
-    font-size: 0.6rem;
+    font-size: 0.54rem;
     letter-spacing: 0.1em;
   }
 }

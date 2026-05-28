@@ -1,42 +1,33 @@
-import './Hero.css'
+import "./Hero.css";
 
 export default function Hero() {
   return (
     <section className="hero" id="hero">
+      <div className="hero__side" aria-hidden="true">
+        <span className="hero__side-line" />
+        <span className="hero__side-dot" />
+        <span className="hero__side-volume">vol. 01</span>
+      </div>
+
       <div className="hero__page-line" aria-hidden="true" />
 
       <div className="container hero__layout">
-        <aside className="hero__rail" aria-hidden="true">
-          <span className="hero__rail-line" />
-          <span className="hero__rail-dot" />
-          <span className="hero__rail-volume">vol. 01</span>
-        </aside>
+        <div className="hero__spacer" aria-hidden="true" />
 
         <div className="hero__content">
-          <h1 className="hero__title">
-            Anna
-            <span>Eliza</span>
-          </h1>
+          <p className="hero__eyebrow">Desenvolvedora Full Stack</p>
+
+          <h1 className="hero__title">Anna Eliza</h1>
 
           <p className="hero__script">
-            transformo ideias
-            <span>em experiências digitais</span>
-            <span>que conectam pessoas.</span>
-          </p>
-
-          <p className="hero__description">
-            Desenvolvedora Full Stack apaixonada por criar soluções funcionais,
-            bonitas e feitas com propósito.
+            transformo ideias em experiências
+            <span>digitais que conectam pessoas.</span>
           </p>
 
           <div className="hero__actions">
             <a className="hero__primary-link" href="#projects">
               conheça meus projetos
               <span aria-hidden="true">→</span>
-            </a>
-
-            <a className="hero__secondary-link" href="#about">
-              sobre mim
             </a>
           </div>
         </div>
@@ -52,11 +43,6 @@ export default function Hero() {
             <span className="hero__signal-time">03:21</span>
           </div>
 
-          <div className="hero__now">
-            <span>está tocando:</span>
-            <strong>focus mode</strong>
-          </div>
-
           <div className="hero__location">
             <span>Rio de Janeiro, Brasil</span>
             <span>22.9068° S, 43.1729° W</span>
@@ -64,5 +50,5 @@ export default function Hero() {
         </div>
       </div>
     </section>
-  )
+  );
 }
