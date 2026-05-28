@@ -1,47 +1,39 @@
-import { projects } from '../../data/projects'
-import { useActiveProject } from '../../hooks/useActiveProject'
+import { useState } from "react";
 
-import NowPlaying from '../../components/projects/NowPlaying/NowPlaying'
-import Playlist from '../../components/projects/Playlist/Playlist'
+import { projects } from "../../data/projects";
+import Playlist from "../../components/projects/Playlist/Playlist";
 
-import './Projects.css'
+import "./Projects.css";
 
 export default function Projects() {
-  const {
-    activeProject,
-    activeProjectId,
-    selectProject,
-  } = useActiveProject(projects)
+  const [activeProjectId, setActiveProjectId] = useState(null);
+
+  function handleProjectClick(projectId) {
+    setActiveProjectId((currentProjectId) =>
+      currentProjectId === projectId ? null : projectId
+    );
+  }
 
   return (
     <section className="projects section" id="projects">
       <div className="container projects__layout">
-        <div className="projects__header">
+        <header className="projects__header">
           <div>
-            <span className="projects__label">playlist</span>
-
-            <h2 className="projects__title">
-              projetos em destaque
-            </h2>
+            <span className="projects__label">selected</span>
+            <h2 className="projects__title">projects playlist</h2>
           </div>
 
-          <span className="projects__hint">
-            selecione uma faixa para ouvir →
-          </span>
-        </div>
+          <p className="projects__hint">clique em uma faixa para expandir</p>
+        </header>
 
-        <div className={`projects__stage ${activeProject ? 'has-active-project' : ''}`}>
+        <div className="projects__stage">
           <Playlist
             projects={projects}
             activeProjectId={activeProjectId}
-            onSelectProject={selectProject}
+            onProjectClick={handleProjectClick}
           />
-
-          {activeProject && (
-            <NowPlaying project={activeProject} />
-          )}
         </div>
       </div>
     </section>
-  )
+  );
 }
