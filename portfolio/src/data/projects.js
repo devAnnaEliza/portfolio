@@ -37,7 +37,7 @@ export const projects = [
     id: "landing-core",
     number: "03",
     title: "Landing Core",
-    type: "site institucional reutilizável",
+    type: "estrutura para site institucional reutilizável",
     year: "2026",
     stack: ["React", "Vite", "CSS"],
     description:
@@ -65,6 +65,57 @@ export const projects = [
       type: "video",
       src: "",
       alt: "Demonstração do projeto Convites Interativos",
+    },
+  },
+  {
+    id: "tratamento-de-dados",
+    number: "05",
+    title: "Tratamento de Dados",
+    type: "pipeline de processamento de dados",
+    year: "2026",
+    stack: ["Python", "Pandas", "NumPy"],
+    description:
+      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
+    demoUrl: "",
+    githubUrl: "",
+    media: {
+      type: "video",
+      src: "",
+      alt: "Demonstração do projeto Tratamento de Dados",
+    },
+  },
+  {
+    id: "portfolio-pessoal",
+    number: "06",
+    title: "Portfólio Pessoal",
+    type: "site de portfólio personalizado",
+    year: "2026",
+    stack: ["React", "Vite", "CSS"],
+    description:
+      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
+    demoUrl: "",
+    githubUrl: "",
+    media: {
+      type: "video",
+      src: "",
+      alt: "Demonstração do projeto Portfolio Pessoal",
+    },
+  },
+  {
+    id: "gerenciamento-de-ferramentas",
+    number: "07",
+    title: "Gerenciamento de Ferramentas",
+    type: "sistema de gestão de ferramentas",
+    year: "2026",
+    stack: ["React", "FastAPI", "PostgreSQL"],
+    description:
+      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
+    demoUrl: "",
+    githubUrl: "",
+    media: {
+      type: "video",
+      src: "",
+      alt: "Demonstração do projeto Gerenciamento de Ferramentas",
     },
   },
 ];
