@@ -161,7 +161,7 @@
 
 .about__vinyl-header {
   position: absolute;
-  top: 0.35rem;
+  top: 0rem;
   left: 50%;
   width: 14rem;
   display: flex;
@@ -216,11 +216,11 @@
 .about__flip-hint {
   position: absolute;
   left: 50%;
-  bottom: 0.45rem;
+  bottom: 0.1rem;
   width: 14rem;
   color: var(--color-text-soft);
   font-size: 0.58rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.25em;
   text-align: center;
   text-transform: uppercase;
   transform: translateX(-50%);

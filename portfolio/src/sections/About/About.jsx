@@ -28,24 +28,16 @@ export default function About() {
           <span className="about__label">sobre</span>
 
           <h2 className="about__title">
-            desenvolvedora,
-            <span>designer & ouvinte.</span>
+            desenvolvedora
+            <span> & ouvinte.</span>
           </h2>
 
           <div className="about__text">
             <p>
               Gosto de transformar sistemas e interfaces em experiências com
               identidade visual forte, composição editorial e atmosfera.
-            </p>
-
-            <p>
-              Minha principal referência vem da música, do design gráfico, de
-              capas de discos, posters e mídia física.
-            </p>
-
-            <p>
-              Busco criar projetos que pareçam autorais, funcionais e humanos —
-              menos templates, mais direção criativa.
+              Minha principal referência vem da música. Acredito que um projeto de software
+              pode ser tão expressivo quanto um álbum bem produzido.
             </p>
           </div>
         </div>
