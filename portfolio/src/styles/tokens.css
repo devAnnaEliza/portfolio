@@ -13,8 +13,8 @@
   --color-green: #1f4a45;
   --color-line: rgba(23, 41, 39, 0.14);
 
-  --font-display: "TAN Mon Cheri", serif;
-  --font-base: "Didact Gothic", sans-serif;
+  --font-display: "Quinnie", serif;
+  --font-body: "IBM Plex Sans", sans-serif;
 
   --container-width: 1180px;
   --container-padding: clamp(1.25rem, 4vw, 3rem);

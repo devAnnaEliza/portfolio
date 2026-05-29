@@ -1,7 +1,9 @@
+@import "./fonts.css";
+
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-base);
+  font-family: var(--font-body);
   font-size: 0.95rem;
   line-height: 1.55;
   overflow-x: hidden;
@@ -40,6 +42,17 @@ main {
 ::selection {
   background: rgba(166, 95, 60, 0.22);
   color: var(--color-text);
+}
+
+.hero-title,
+.section-title,
+.album-title,
+.project-title,
+.side-label,
+.editorial-label,
+.volume-label,
+.brand-mark {
+  font-family: var(--font-display);
 }
 
 @media (max-width: 920px) {
