@@ -1,3 +1,7 @@
+import { FaGithub } from "react-icons/fa";
+import { BsPlayCircleFill } from "react-icons/bs";
+import { FiExternalLink } from "react-icons/fi";
+
 import "./ProjectTrack.css";
 
 export default function ProjectTrack({ project, isActive, onClick }) {
@@ -7,7 +11,13 @@ export default function ProjectTrack({ project, isActive, onClick }) {
   return (
     <article className={`project-track ${isActive ? "is-active" : ""}`}>
       <button className="project-track__summary" type="button" onClick={onClick}>
-        <span className="project-track__number">{project.number}</span>
+        <span className="project-track__track">
+          <span className="project-track__number">{project.number}</span>
+
+          <span className="project-track__play" aria-hidden="true">
+            <BsPlayCircleFill />
+          </span>
+        </span>
 
         <span className="project-track__content">
           <span className="project-track__title">{project.title}</span>
@@ -18,10 +28,6 @@ export default function ProjectTrack({ project, isActive, onClick }) {
           {project.stack.map((technology) => (
             <span key={technology}>{technology}</span>
           ))}
-        </span>
-
-        <span className="project-track__action" aria-hidden="true">
-          {isActive ? "−" : "+"}
         </span>
       </button>
 
@@ -36,15 +42,25 @@ export default function ProjectTrack({ project, isActive, onClick }) {
 
             {hasLinks && (
               <div className="project-track__links">
-                {project.demoUrl && (
-                  <a href={project.demoUrl} target="_blank" rel="noreferrer">
-                    Demo
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Abrir GitHub do projeto"
+                  >
+                    <FaGithub />
                   </a>
                 )}
 
-                {project.githubUrl && (
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer">
-                    GitHub
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Abrir demo do projeto"
+                  >
+                    <FiExternalLink />
                   </a>
                 )}
               </div>
