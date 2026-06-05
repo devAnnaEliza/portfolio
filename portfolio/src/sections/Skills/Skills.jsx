@@ -1,35 +1,44 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import {  FiMonitor,  FiServer,  FiDatabase,  FiCloud,  FiUsers,  FiTool,} from "react-icons/fi";
+
 import "./Skills.css";
 
 const skillAlbums = [
   {
     category: "Frontend",
     variant: "frontend",
-    icon: "▣",
-    tracks: ["React", "JavaScript", "Vite", "CSS", "Responsive UI", "Components"],
+    icon: <FiMonitor />,
+    tracks: [
+      "React",
+      "JavaScript",
+      "Vite",
+      "CSS",
+      "Responsive UI",
+      "Components",
+    ],
   },
   {
     category: "Backend",
     variant: "backend",
-    icon: "⬢",
+    icon: <FiServer />,
     tracks: ["FastAPI", "Node.js", "REST APIs", "Auth", "CRUD", "Integrations"],
   },
   {
     category: "Database",
     variant: "database",
-    icon: "◎",
+    icon: <FiDatabase />,
     tracks: ["PostgreSQL", "MongoDB", "SQL", "Modeling", "Neon", "Supabase"],
   },
   {
     category: "Cloud",
     variant: "cloud",
-    icon: "☁",
+    icon: <FiCloud />,
     tracks: ["AWS", "Vercel", "Render", "Deploy", "Serverless", "Environments"],
   },
   {
     category: "Soft Skills",
     variant: "soft",
-    icon: "✧",
+    icon: <FiUsers />,
     tracks: [
       "Communication",
       "Organization",
@@ -42,46 +51,27 @@ const skillAlbums = [
   {
     category: "Tools",
     variant: "tools",
-    icon: "✦",
+    icon: <FiTool />,
     tracks: ["Git", "GitHub", "VS Code", "Scrum", "Kanban", "Docs"],
   },
 ];
 
-const infiniteAlbums = [...skillAlbums, ...skillAlbums, ...skillAlbums];
-
 export default function Skills() {
   const carouselRef = useRef(null);
-  const scrollTimeoutRef = useRef(null);
 
-  function getSectionWidth() {
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  function updateScrollState() {
     const carousel = carouselRef.current;
 
-    if (!carousel) return 0;
+    if (!carousel) return;
 
-    return carousel.scrollWidth / 3;
-  }
+    const maxScrollLeft = carousel.scrollWidth - carousel.clientWidth;
+    const currentScrollLeft = carousel.scrollLeft;
 
-  function resetToMiddleIfNeeded() {
-    const carousel = carouselRef.current;
-    const sectionWidth = getSectionWidth();
-
-    if (!carousel || !sectionWidth) return;
-
-    if (carousel.scrollLeft < sectionWidth * 0.5) {
-      carousel.scrollLeft += sectionWidth;
-    }
-
-    if (carousel.scrollLeft > sectionWidth * 1.5) {
-      carousel.scrollLeft -= sectionWidth;
-    }
-  }
-
-  function handleScroll() {
-    window.clearTimeout(scrollTimeoutRef.current);
-
-    scrollTimeoutRef.current = window.setTimeout(() => {
-      resetToMiddleIfNeeded();
-    }, 120);
+    setCanScrollPrev(currentScrollLeft > 1);
+    setCanScrollNext(currentScrollLeft < maxScrollLeft - 1);
   }
 
   function scrollAlbums(direction) {
@@ -99,14 +89,17 @@ export default function Skills() {
 
   useEffect(() => {
     const carousel = carouselRef.current;
-    const sectionWidth = getSectionWidth();
 
-    if (!carousel || !sectionWidth) return undefined;
+    if (!carousel) return undefined;
 
-    carousel.scrollLeft = sectionWidth;
+    updateScrollState();
+
+    carousel.addEventListener("scroll", updateScrollState);
+    window.addEventListener("resize", updateScrollState);
 
     return () => {
-      window.clearTimeout(scrollTimeoutRef.current);
+      carousel.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
     };
   }, []);
 
@@ -122,8 +115,7 @@ export default function Skills() {
             <span className="skills__label">technologies</span>
 
             <h2 className="skills__title">
-              soft &
-              <span>hard skills.</span>
+              soft &<span>hard skills.</span>
             </h2>
 
             <p className="skills__description">
@@ -134,9 +126,12 @@ export default function Skills() {
 
           <div className="skills__carousel-wrapper">
             <button
-              className="skills__arrow skills__arrow--prev"
+              className={`skills__arrow skills__arrow--prev ${
+                !canScrollPrev ? "is-disabled" : ""
+              }`}
               type="button"
               onClick={() => scrollAlbums("prev")}
+              disabled={!canScrollPrev}
               aria-label="Ver álbuns anteriores"
             >
               ←
@@ -145,12 +140,11 @@ export default function Skills() {
             <div
               ref={carouselRef}
               className="skills__carousel"
-              onScroll={handleScroll}
               aria-label="Discografia de habilidades"
             >
-              {infiniteAlbums.map((album, index) => (
+              {skillAlbums.map((album) => (
                 <article
-                  key={`${album.category}-${index}`}
+                  key={album.category}
                   className={`skills__album skills__album--${album.variant}`}
                 >
                   <div className="skills__album-inner">
@@ -175,9 +169,12 @@ export default function Skills() {
             </div>
 
             <button
-              className="skills__arrow skills__arrow--next"
+              className={`skills__arrow skills__arrow--next ${
+                !canScrollNext ? "is-disabled" : ""
+              }`}
               type="button"
               onClick={() => scrollAlbums("next")}
+              disabled={!canScrollNext}
               aria-label="Ver próximos álbuns"
             >
               →
