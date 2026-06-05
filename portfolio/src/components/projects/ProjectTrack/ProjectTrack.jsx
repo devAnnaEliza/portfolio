@@ -5,7 +5,7 @@ import { FiExternalLink } from "react-icons/fi";
 import "./ProjectTrack.css";
 
 export default function ProjectTrack({ project, isActive, onClick }) {
-  const hasMedia = Boolean(project.media?.src);
+  const hasImage = Boolean(project.image?.src);
   const hasLinks = Boolean(project.demoUrl || project.githubUrl);
 
   return (
@@ -24,10 +24,40 @@ export default function ProjectTrack({ project, isActive, onClick }) {
           <span className="project-track__type">{project.type}</span>
         </span>
 
-        <span className="project-track__stack" aria-label="Tecnologias">
-          {project.stack.map((technology) => (
-            <span key={technology}>{technology}</span>
-          ))}
+        <span className="project-track__meta">
+          {hasLinks && (
+            <span className="project-track__links">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Abrir GitHub do projeto ${project.title}`}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <FaGithub />
+                </a>
+              )}
+
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Abrir demo do projeto ${project.title}`}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <FiExternalLink />
+                </a>
+              )}
+            </span>
+          )}
+
+          <span className="project-track__stack" aria-label="Tecnologias">
+            {project.stack.map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
+          </span>
         </span>
       </button>
 
@@ -39,44 +69,14 @@ export default function ProjectTrack({ project, isActive, onClick }) {
             </span>
 
             <p className="project-track__description">{project.description}</p>
-
-            {hasLinks && (
-              <div className="project-track__links">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Abrir GitHub do projeto"
-                  >
-                    <FaGithub />
-                  </a>
-                )}
-
-                {project.demoUrl && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Abrir demo do projeto"
-                  >
-                    <FiExternalLink />
-                  </a>
-                )}
-              </div>
-            )}
           </div>
 
           <div className="project-track__media">
-            {hasMedia && project.media.type === "video" && (
-              <video src={project.media.src} autoPlay muted loop playsInline />
+            {hasImage ? (
+              <img src={project.image.src} alt={project.image.alt} />
+            ) : (
+              <span>cover image</span>
             )}
-
-            {hasMedia && project.media.type === "image" && (
-              <img src={project.media.src} alt={project.media.alt} />
-            )}
-
-            {!hasMedia && <span>media preview</span>}
           </div>
         </div>
       )}

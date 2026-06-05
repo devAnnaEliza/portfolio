@@ -48,10 +48,36 @@
   gap: 1.5rem;
 }
 
+.projects__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+
+.projects__view-all {
+  color: var(--color-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.projects__view-all:hover {
+  color: var(--color-accent);
+  transform: translateX(0.25rem);
+}
+
 @media (max-width: 760px) {
   .projects__header {
     align-items: start;
     flex-direction: column;
     gap: 1rem;
+  }
+
+  .projects__footer {
+    justify-content: flex-start;
   }
 }

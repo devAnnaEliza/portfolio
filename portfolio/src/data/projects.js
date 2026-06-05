@@ -1,3 +1,7 @@
+import storekitCover from "../assets/projects/storekit/storekitcover.png";
+import landingCover from "../assets/projects/landing/landing-cover.png";;
+
+
 export const projects = [
   {
     id: "storekit-core",
@@ -8,12 +12,11 @@ export const projects = [
     stack: ["React", "FastAPI", "PostgreSQL"],
     description:
       "Sistema reutilizável para lojas virtuais, com catálogo de produtos, carrinho, checkout e estrutura preparada para painel administrativo.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "image",
-      src: "",
-      alt: "Preview do projeto StoreKit Core",
+    demoUrl: "https://storekit-core.vercel.app/",
+    githubUrl: "https://github.com/devAnnaEliza/storekit-core",
+    image: {
+      src: storekitCover,
+      alt: "Tela principal do StoreKit Core",
     },
   },
   {
@@ -25,13 +28,9 @@ export const projects = [
     stack: ["React", "FastAPI", "PostgreSQL"],
     description:
       "Aplicação administrativa para organização de agendamentos, clientes, horários e serviços, pensada para pequenas empresas.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "image",
-      src: "",
-      alt: "Preview do projeto Scheduler Core",
-    },
+    demoUrl: "#",
+    githubUrl: "https://github.com/devAnnaEliza/scheduler-core",
+    image: null,
   },
   {
     id: "landing-core",
@@ -42,80 +41,37 @@ export const projects = [
     stack: ["React", "Vite", "CSS"],
     description:
       "Estrutura reutilizável para sites institucionais e páginas comerciais, preparada para diferentes identidades visuais.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "image",
-      src: "",
-      alt: "Preview do projeto Landing Core",
-    },
-  },
-  {
-    id: "convites-interativos",
-    number: "04",
-    title: "Convites Interativos",
-    type: "convites digitais com animações",
-    year: "2026",
-    stack: ["React", "Motion", "Web Audio"],
-    description:
-      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "video",
-      src: "",
-      alt: "Demonstração do projeto Convites Interativos",
-    },
-  },
-  {
-    id: "tratamento-de-dados",
-    number: "05",
-    title: "Tratamento de Dados",
-    type: "pipeline de processamento de dados",
-    year: "2026",
-    stack: ["Python", "Pandas", "NumPy"],
-    description:
-      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "video",
-      src: "",
-      alt: "Demonstração do projeto Tratamento de Dados",
+    demoUrl: "https://landingcore.vercel.app/",
+    githubUrl: "https://github.com/devAnnaEliza/landing-core",
+    image: {
+      src: landingCover,
+      alt: "Tela principal do Landing Core",
     },
   },
   {
     id: "portfolio-pessoal",
-    number: "06",
+    number: "04",
     title: "Portfólio Pessoal",
     type: "site de portfólio personalizado",
     year: "2026",
     stack: ["React", "Vite", "CSS"],
     description:
-      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "video",
-      src: "",
-      alt: "Demonstração do projeto Portfolio Pessoal",
-    },
+      "Portfólio editorial e musical desenvolvido com identidade visual autoral, seções interativas, composição responsiva e foco em apresentação profissional.",
+    demoUrl: "#",
+    githubUrl: "https://github.com/devAnnaEliza/portfolio",
+    image: null,
   },
   {
     id: "gerenciamento-de-ferramentas",
-    number: "07",
+    number: "05",
     title: "Gerenciamento de Ferramentas",
     type: "sistema de gestão de ferramentas",
     year: "2026",
     stack: ["React", "FastAPI", "PostgreSQL"],
     description:
-      "Experiências digitais interativas com foco em movimento, atmosfera visual e apresentação personalizada.",
-    demoUrl: "",
-    githubUrl: "",
-    media: {
-      type: "video",
-      src: "",
-      alt: "Demonstração do projeto Gerenciamento de Ferramentas",
-    },
+      "Sistema para controle e organização de ferramentas, com estrutura pensada para cadastro, consulta, atualização e gestão de informações operacionais.",
+    demoUrl: "#",
+    githubUrl: "https://github.com/Dev-Team-04/Sistema-de-Gerenciamento-de-Ferramentas",
+    image: null,
   },
 ];

@@ -1,19 +1,9 @@
-import { useState } from "react";
-
 import { projects } from "../../data/projects";
 import Playlist from "../../components/projects/Playlist/Playlist";
 
 import "./Projects.css";
 
 export default function Projects() {
-  const [activeProjectId, setActiveProjectId] = useState(null);
-
-  function handleProjectClick(projectId) {
-    setActiveProjectId((currentProjectId) =>
-      currentProjectId === projectId ? null : projectId
-    );
-  }
-
   return (
     <section className="projects section" id="projects">
       <div className="container projects__layout">
@@ -27,11 +17,17 @@ export default function Projects() {
         </header>
 
         <div className="projects__stage">
-          <Playlist
-            projects={projects}
-            activeProjectId={activeProjectId}
-            onProjectClick={handleProjectClick}
-          />
+          <Playlist projects={projects} />
+
+          <footer className="projects__footer">
+            <a
+              href="/projects"
+              className="projects__view-all"
+              aria-label="Ver playlist completa de projetos"
+            >
+              Ver playlist completa →
+            </a>
+          </footer>
         </div>
       </div>
     </section>
