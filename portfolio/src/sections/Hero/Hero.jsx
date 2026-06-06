@@ -3,6 +3,14 @@ import "./Hero.css";
 export default function Hero() {
   return (
     <section className="hero" id="hero">
+      <div className="hero__decor" aria-hidden="true">
+        <span className="hero__grooves" />
+        <span className="hero__dots" />
+        <span className="hero__cross" />
+        <span className="hero__mark hero__mark--top" />
+        <span className="hero__mark hero__mark--bottom" />
+      </div>
+
       <div className="hero__side" aria-hidden="true">
         <span className="hero__side-line" />
         <span className="hero__side-dot" />
@@ -12,12 +20,20 @@ export default function Hero() {
       <div className="hero__page-line" aria-hidden="true" />
 
       <div className="container hero__layout">
-        <div className="hero__spacer" aria-hidden="true" />
-
         <div className="hero__content">
-          <p className="hero__eyebrow">Desenvolvedora Full Stack</p>
+          <div className="hero__now" aria-hidden="true">
+            <span className="hero__slash">/////</span>
+            <span>now playing</span>
+            <span className="hero__slash">/////</span>
+          </div>
 
           <h1 className="hero__title">Anna Eliza</h1>
+
+          <div className="hero__divider" aria-hidden="true">
+            <span />
+          </div>
+
+          <p className="hero__eyebrow">desenvolvedora full stack</p>
 
           <p className="hero__script">
             transformo ideias em experiências
@@ -32,21 +48,12 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__visual" aria-label="Campo visual editorial">
-          <div className="hero__image-frame">
-            <div className="hero__image-placeholder" />
-          </div>
-
-          <div className="hero__signal" aria-hidden="true">
-            <span className="hero__signal-time">00:00</span>
-            <span className="hero__signal-line" />
-            <span className="hero__signal-time">03:21</span>
-          </div>
-
-          <div className="hero__location">
-            <span>Rio de Janeiro, Brasil</span>
-            <span>22.9068° S, 43.1729° W</span>
-          </div>
+        <div className="hero__signature" aria-hidden="true">
+          <span>code</span>
+          <span className="hero__mini-wave" />
+          <span>music</span>
+          <span className="hero__mini-wave" />
+          <span>performance</span>
         </div>
       </div>
     </section>
