@@ -3,19 +3,19 @@ import { useState } from "react";
 import "./About.css";
 
 const developerTracks = [
-  "desenvolvimento full stack",
-  "interfaces editoriais",
-  "direção visual",
-  "sistemas de UI",
-  "arquitetura limpa",
+  "Curiosidade",
+  "Pensamento analítico",
+  "Organização",
+  "Resolução de problemas",
+  "Adaptabilidade"
 ];
 
 const personalTracks = [
-  "música como referência",
-  "estética cinematográfica",
-  "experimentação criativa",
-  "ideias de madrugada",
-  "narrativa visual",
+  "Vasco da Gama",
+  "Música & Bateria",
+  "Praia",
+  "Filmes & Séries",
+  "Leitura"
 ];
 
 export default function About() {
@@ -34,10 +34,17 @@ export default function About() {
 
           <div className="about__text">
             <p>
-              Gosto de transformar sistemas e interfaces em experiências com
-              identidade visual forte, composição editorial e atmosfera.
-              Minha principal referência vem da música. Acredito que um projeto de software
-              pode ser tão expressivo quanto um álbum bem produzido.
+              Sempre gostei de transformar ideias em algo real. 
+              Foi isso que me aproximou da tecnologia e continua sendo 
+              o que me motiva a criar novos projetos.
+            </p>
+            <p>
+              Música, filmes, séries e livros fazem parte do meu 
+              repertório tanto quanto o código e influenciam a forma como 
+              penso design, experiência e criatividade.
+            </p>
+            <p>
+              No fim das contas, a curiosidade continua sendo o ponto de partida.
             </p>
           </div>
         </div>

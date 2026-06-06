@@ -21,7 +21,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(20rem, 0.72fr);
+  grid-template-columns: minmax(0, 1fr) minmax(26rem, 0.95fr);
   gap: clamp(2.5rem, 5vw, 5rem);
   align-items: center;
 }
@@ -64,7 +64,7 @@
 
 .about__vinyl {
   position: relative;
-  width: min(100%, 27rem);
+  width: min(100%, 30rem);
   aspect-ratio: 1 / 1.08;
   border: 0;
   background: transparent;
@@ -116,8 +116,8 @@
 .about__vinyl-disc {
   position: absolute;
   inset: 50% auto auto 50%;
-  width: 18rem;
-  height: 18rem;
+  width: 21rem;
+  height: 21rem;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle, #242424 0%, #111 58%, #000 100%);
@@ -154,14 +154,14 @@
   position: absolute;
   z-index: 1;
   inset: 50% auto auto 50%;
-  width: 18rem;
-  height: 18rem;
+  width: 21rem;
+  height: 21rem;
   transform: translate(-50%, -50%);
 }
 
 .about__vinyl-header {
   position: absolute;
-  top: 0rem;
+  top: -0.35rem;
   left: 50%;
   width: 14rem;
   display: flex;
@@ -216,7 +216,7 @@
 .about__flip-hint {
   position: absolute;
   left: 50%;
-  bottom: 0.1rem;
+  bottom: -0.45rem;
   width: 14rem;
   color: var(--color-text-soft);
   font-size: 0.58rem;
@@ -232,6 +232,6 @@
   }
 
   .about__vinyl {
-    width: min(100%, 24rem);
+    width: min(100%, 30rem);
   }
 }
