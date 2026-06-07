@@ -16,8 +16,10 @@
   --font-display: "Syne", sans-serif;
   --font-body: "Instrument Sans", sans-serif;
 
-  --container-width: 1180px;
-  --container-padding: clamp(1.25rem, 4vw, 3rem);
+  --layout-rail-width: clamp(4.8rem, 7vw, 7.2rem);
+
+  --container-width: 1320px;
+  --container-padding: clamp(1.25rem, 4vw, 4rem);
 
   --navbar-height: 4.5rem;
 
@@ -25,4 +27,17 @@
   --transition-base: 240ms ease;
 
   --z-navbar: 50;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --container-width: 1480px;
+    --container-padding: clamp(3rem, 5vw, 6rem);
+  }
+}
+
+@media (min-width: 2000px) {
+  :root {
+    --container-width: 1640px;
+  }
 }

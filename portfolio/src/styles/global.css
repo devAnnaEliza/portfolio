@@ -16,7 +16,7 @@ body::before {
   position: fixed;
   top: 0;
   bottom: 0;
-  left: clamp(4.6rem, 7vw, 7.2rem);
+  left: var(--layout-rail-width);
   width: 1px;
   background: rgba(23, 41, 39, 0.08);
   pointer-events: none;
@@ -36,7 +36,7 @@ main {
 
 .section {
   position: relative;
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3.5rem, 6vw, 6rem);
 }
 
 ::selection {
@@ -55,8 +55,18 @@ main {
   font-family: var(--font-display);
 }
 
+@media (min-width: 1600px) {
+  .section {
+    padding-block: clamp(4.5rem, 6vw, 7.5rem);
+  }
+}
+
 @media (max-width: 920px) {
   body::before {
     display: none;
+  }
+
+  .section {
+    padding-block: clamp(3rem, 12vw, 4.5rem);
   }
 }

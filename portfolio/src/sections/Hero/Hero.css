@@ -15,13 +15,11 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.42;
+  opacity: 0.34;
   background:
-    linear-gradient(rgba(23, 41, 39, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 41, 39, 0.028) 1px, transparent 1px);
-  background-size:
-    8rem 8rem,
-    8rem 8rem;
+    linear-gradient(rgba(23, 41, 39, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 41, 39, 0.022) 1px, transparent 1px);
+  background-size: 8rem 8rem;
 }
 
 .hero::after {
@@ -30,10 +28,10 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.12;
+  opacity: 0.1;
   background:
-    radial-gradient(circle at 22% 28%, rgba(166, 95, 60, 0.16), transparent 18%),
-    radial-gradient(circle at 78% 72%, rgba(23, 41, 39, 0.12), transparent 20%);
+    radial-gradient(circle at 18% 30%, rgba(166, 95, 60, 0.13), transparent 16%),
+    radial-gradient(circle at 82% 70%, rgba(23, 41, 39, 0.1), transparent 18%);
 }
 
 .hero__decor {
@@ -45,39 +43,38 @@
 
 .hero__grooves {
   position: absolute;
-  right: clamp(-19rem, -13vw, -9rem);
-  top: 50%;
-  width: clamp(28rem, 42vw, 42rem);
-  height: clamp(28rem, 42vw, 42rem);
-  border: 1px solid rgba(23, 41, 39, 0.07);
+  right: clamp(-24rem, -16vw, -14rem);
+  top: 52%;
+  width: clamp(34rem, 46vw, 48rem);
+  height: clamp(34rem, 46vw, 48rem);
   border-radius: 50%;
   transform: translateY(-50%);
-  opacity: 0.8;
+  opacity: 0.56;
+  border: 1px solid rgba(23, 41, 39, 0.045);
   box-shadow:
-    0 0 0 3.2rem rgba(23, 41, 39, 0.028),
-    0 0 0 6.4rem rgba(23, 41, 39, 0.022),
-    0 0 0 9.6rem rgba(23, 41, 39, 0.016),
-    0 0 0 12.8rem rgba(166, 95, 60, 0.012);
+    0 0 0 4.6rem rgba(23, 41, 39, 0.018),
+    0 0 0 9.2rem rgba(23, 41, 39, 0.014),
+    0 0 0 13.8rem rgba(166, 95, 60, 0.01);
 }
 
 .hero__dots {
   position: absolute;
-  top: 18%;
-  right: 13%;
-  width: 5rem;
-  height: 5rem;
-  opacity: 0.14;
+  top: 20%;
+  right: 14%;
+  width: 4.5rem;
+  height: 4.5rem;
+  opacity: 0.1;
   background-image: radial-gradient(var(--color-accent) 1px, transparent 1px);
-  background-size: 0.72rem 0.72rem;
+  background-size: 0.78rem 0.78rem;
 }
 
 .hero__cross {
   position: absolute;
   left: clamp(9rem, 13vw, 15rem);
-  bottom: 18%;
+  bottom: 19%;
   width: 1.1rem;
   height: 1.1rem;
-  opacity: 0.24;
+  opacity: 0.18;
 }
 
 .hero__cross::before,
@@ -105,17 +102,17 @@
   position: absolute;
   width: 4.8rem;
   height: 1px;
-  background: rgba(166, 95, 60, 0.28);
+  background: rgba(166, 95, 60, 0.2);
 }
 
 .hero__mark--top {
-  top: 24%;
-  left: 18%;
+  top: 25%;
+  left: 17%;
 }
 
 .hero__mark--bottom {
-  right: 17%;
-  bottom: 22%;
+  right: 16%;
+  bottom: 23%;
 }
 
 .hero__side {
@@ -200,10 +197,11 @@
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
+  transform: translateX(-0.7rem);
 }
 
 .hero__slash {
-  color: rgba(166, 95, 60, 0.78);
+  color: rgba(166, 95, 60, 0.72);
   letter-spacing: 0.14em;
 }
 
@@ -222,7 +220,7 @@
   height: 1px;
   position: relative;
   margin-top: clamp(1.15rem, 3vh, 1.8rem);
-  background: rgba(23, 41, 39, 0.16);
+  background: rgba(23, 41, 39, 0.14);
 }
 
 .hero__divider span {
@@ -244,6 +242,7 @@
   line-height: 1;
   letter-spacing: -0.035em;
   text-transform: lowercase;
+  transform: translateX(0.45rem);
 }
 
 .hero__script {
@@ -326,7 +325,7 @@
     var(--color-accent) 74% 78%,
     transparent 78% 100%
   );
-  opacity: 0.78;
+  opacity: 0.72;
 }
 
 @media (min-width: 1400px) {
@@ -353,7 +352,7 @@
   }
 
   .hero__grooves {
-    right: clamp(-22rem, -12vw, -12rem);
+    right: clamp(-26rem, -14vw, -15rem);
   }
 }
 
@@ -377,6 +376,11 @@
     transform: none;
   }
 
+  .hero__now,
+  .hero__eyebrow {
+    transform: none;
+  }
+
   .hero__title {
     font-size: clamp(3rem, 10vw, 5rem);
     letter-spacing: 0.12em;
@@ -390,8 +394,8 @@
   }
 
   .hero__grooves {
-    right: -18rem;
-    opacity: 0.42;
+    right: -20rem;
+    opacity: 0.32;
   }
 
   .hero__dots,
