@@ -6,59 +6,64 @@
   width: 100%;
   min-height: 4.8rem;
   display: grid;
-  grid-template-columns: 2rem minmax(18rem, 1fr) minmax(16rem, 0.75fr);
-  gap: 1.5rem;
+  grid-template-columns:
+    1.3rem
+    1.8rem
+    minmax(16rem, 1.25fr)
+    minmax(18rem, 1fr)
+    minmax(9rem, 0.55fr)
+    minmax(4rem, 0.25fr);
+  gap: 0.4rem;
   align-items: center;
-  padding: 1rem 0;
+  padding: 1rem 1.15rem;
   border: 0;
+  border-radius: 0.35rem;
   background: transparent;
   color: var(--color-text);
   text-align: left;
   cursor: pointer;
   transition:
-    opacity var(--transition-base),
     transform var(--transition-base),
-    background var(--transition-base);
+    background var(--transition-base),
+    box-shadow var(--transition-base);
 }
 
-.project-track__summary:hover {
-  transform: translateX(0.2rem);
-}
-
+.project-track__summary:hover,
 .project-track.is-active .project-track__summary {
-  background: linear-gradient(90deg, rgba(166, 95, 60, 0.08), transparent 70%);
-}
-
-.project-track__track {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: max-content;
+  transform: translateX(0.2rem);
+  background: rgba(238, 231, 216, 0.54);
+  box-shadow: 0 10px 26px rgba(23, 41, 39, 0.035);
 }
 
 .project-track__number {
-  color: var(--color-text-soft);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
 }
 
 .project-track__play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-accent);
-  font-size: 1.4rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: inline-grid;
+  place-items: center;
+  color: var(--color-text);
+  font-size: 1.55rem;
   line-height: 1;
-  opacity: 0.9;
-  transform: translateY(-1px);
-  transition:
-    transform var(--transition-base),
-    opacity var(--transition-base);
+  overflow: visible;
+  transition: color var(--transition-base);
+}
+
+.project-track.is-active .project-track__play {
+  color: var(--color-accent);
 }
 
 .project-track__summary:hover .project-track__play {
-  opacity: 1;
-  transform: translateY(-1px) scale(1.08);
+  transform: none;
+}
+
+.project-track__play svg {
+  display: block;
+  overflow: visible;
 }
 
 .project-track__content {
@@ -69,9 +74,9 @@
 .project-track__title {
   color: var(--color-text);
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.7rem);
-  line-height: 0.92;
-  letter-spacing: -0.05em;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .project-track__type {
@@ -81,31 +86,146 @@
   text-transform: lowercase;
 }
 
-.project-track__meta {
+.project-track__stack {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 0 1rem;
+}
+
+.project-track__stack span {
+  position: relative;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.project-track__stack span:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -0.48rem;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: var(--color-accent-dark);
+  transform: translateY(-50%);
+}
+
+.project-track__waveform {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 1rem;
-  min-width: 0;
+  justify-content: center;
+  gap: 0.11rem;
+  height: 1.35rem;
+}
+
+.project-track__waveform::before {
+  display: none;
+}
+
+.project-track__waveform span {
+  width: 2px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.project-track__waveform span:nth-child(1),
+.project-track__waveform span:nth-child(28) {
+  height: 0.2rem;
+}
+
+.project-track__waveform span:nth-child(2),
+.project-track__waveform span:nth-child(27) {
+  height: 0.3rem;
+}
+
+.project-track__waveform span:nth-child(3),
+.project-track__waveform span:nth-child(26) {
+  height: 0.45rem;
+}
+
+.project-track__waveform span:nth-child(4),
+.project-track__waveform span:nth-child(25) {
+  height: 0.7rem;
+}
+
+.project-track__waveform span:nth-child(5),
+.project-track__waveform span:nth-child(24) {
+  height: 1rem;
+}
+
+.project-track__waveform span:nth-child(6),
+.project-track__waveform span:nth-child(23) {
+  height: 0.55rem;
+}
+
+.project-track__waveform span:nth-child(7),
+.project-track__waveform span:nth-child(22) {
+  height: 0.8rem;
+}
+
+.project-track__waveform span:nth-child(8),
+.project-track__waveform span:nth-child(21) {
+  height: 1.15rem;
+}
+
+.project-track__waveform span:nth-child(9),
+.project-track__waveform span:nth-child(20) {
+  height: 0.65rem;
+}
+
+.project-track__waveform span:nth-child(10),
+.project-track__waveform span:nth-child(19) {
+  height: 0.9rem;
+}
+
+.project-track__waveform span:nth-child(11),
+.project-track__waveform span:nth-child(18) {
+  height: 1.2rem;
+}
+
+.project-track__waveform span:nth-child(12),
+.project-track__waveform span:nth-child(17) {
+  height: 0.85rem;
+}
+
+.project-track__waveform span:nth-child(13),
+.project-track__waveform span:nth-child(16) {
+  height: 1.25rem;
+}
+
+.project-track__waveform span:nth-child(14),
+.project-track__waveform span:nth-child(15) {
+  height: 1.38rem;
 }
 
 .project-track__links {
   display: inline-flex;
+  justify-content: flex-end;
   align-items: center;
-  gap: 0.75rem;
-  flex-shrink: 0;
+  gap: 1rem;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(23, 41, 39, 0.08);
 }
 
 .project-track__links a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-grid;
+  place-items: center;
   color: var(--color-text);
-  font-size: 1rem;
-  line-height: 1;
+  font-size: 1.15rem;
+  text-decoration: none;
   transition:
     color var(--transition-base),
     transform var(--transition-base);
+}
+
+.project-track.has-single-link .project-track__links {
+  justify-content: flex-end;
+  padding-left: 0;
+  border-left: 0;
 }
 
 .project-track__links a:hover {
@@ -113,31 +233,101 @@
   transform: translateY(-1px);
 }
 
-.project-track__stack {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.8rem;
-}
-
-.project-track__stack span {
-  color: var(--color-text-soft);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .project-track__details {
   display: grid;
-  grid-template-columns: minmax(16rem, 0.7fr) minmax(24rem, 1.1fr);
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  padding: 0.4rem 0 2rem 3.5rem;
+  grid-template-columns: minmax(22rem, 1.1fr) minmax(18rem, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 0.75rem 0 1.4rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+  background: rgba(228, 218, 200, 0.38);
+  border: 1px solid rgba(23, 41, 39, 0.08);
 }
 
 .project-track__details-content {
   display: grid;
-  align-content: start;
+  align-content: center;
   gap: 1rem;
+}
+
+.project-track__details.has-no-media {
+  grid-template-columns: minmax(22rem, 1.1fr) minmax(18rem, 0.9fr);
+}
+
+.project-track__editorial-card {
+  height: clamp(18rem, 24vw, 21rem);
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(circle at 80% 20%, rgba(166, 95, 60, 0.16), transparent 32%),
+    linear-gradient(145deg, rgba(31, 74, 69, 0.94), rgba(23, 41, 39, 0.98));
+  color: var(--color-bg);
+  overflow: hidden;
+}
+
+.project-track__editorial-number {
+  color: var(--color-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+}
+
+.project-track__editorial-title {
+  max-width: 18rem;
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 3rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.project-track__editorial-type {
+  max-width: 18rem;
+  color: rgba(230, 209, 180, 0.72);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.project-track__details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  padding-top: 0.25rem;
+}
+
+.project-track__details-meta span {
+  color: var(--color-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.project-track__details-meta span:not(:last-child)::after {
+  content: "•";
+  margin-left: 0.7rem;
+  color: var(--color-accent-dark);
+}
+
+.project-track__details-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  padding-top: 0.65rem;
+}
+
+.project-track__details-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  color: var(--color-text);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.project-track__details-links a:hover {
+  color: var(--color-accent);
 }
 
 .project-track__eyebrow {
@@ -148,19 +338,23 @@
 }
 
 .project-track__description {
-  max-width: 38rem;
+  max-width: 34rem;
   color: var(--color-text-muted);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   line-height: 1.8;
 }
 
 .project-track__media {
-  min-height: clamp(13rem, 22vw, 18rem);
+  height: clamp(18rem, 24vw, 21rem);
   display: grid;
   place-items: center;
   border: 1px solid rgba(23, 41, 39, 0.1);
   background:
-    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.28), transparent 30%),
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.28),
+      transparent 30%
+    ),
     rgba(228, 218, 200, 0.48);
   overflow: hidden;
 }
@@ -180,30 +374,41 @@
 
 @media (max-width: 980px) {
   .project-track__summary {
-    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-columns: 1.5rem 2rem minmax(0, 1fr) auto;
   }
 
-  .project-track__meta {
+  .project-track__stack,
+  .project-track__waveform {
     display: none;
   }
 
   .project-track__details {
     grid-template-columns: 1fr;
-    padding-left: 3.5rem;
   }
 }
 
 @media (max-width: 620px) {
   .project-track__summary {
-    grid-template-columns: 2.4rem minmax(0, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: 1.4rem 1.75rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 1rem 0;
+  }
+
+  .project-track__links {
+    display: none;
   }
 
   .project-track__play {
-    font-size: 0.85rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    font-size: 1.25rem;
+  }
+
+  .project-track__title {
+    font-size: 1.05rem;
   }
 
   .project-track__details {
-    padding-left: 0;
+    margin-top: 0.65rem;
   }
 }

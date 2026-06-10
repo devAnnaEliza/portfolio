@@ -38,8 +38,8 @@
 
 .projects__hint {
   color: var(--color-text-muted);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
 }
 
 .projects__stage {
@@ -57,7 +57,7 @@
 .projects__view-all {
   color: var(--color-text);
   font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
   transition:
