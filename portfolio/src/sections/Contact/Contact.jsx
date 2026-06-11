@@ -42,9 +42,9 @@ export default function Contact() {
         </nav>
 
         <div className="contact__meta">
-          <span>© 2026 anna eliza</span>
+          <span>© anna eliza</span>
           <span>código + música + ideias</span>
-          <span>portfólio</span>
+          <span>portfólio 2026</span>
         </div>
       </div>
     </footer>
