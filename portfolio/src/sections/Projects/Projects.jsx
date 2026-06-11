@@ -9,7 +9,7 @@ export default function Projects() {
       <div className="container projects__layout">
         <header className="projects__header">
           <div>
-            <span className="projects__label">playlist</span>
+            <span className="projects__label">minha playlist</span>
             <h2 className="projects__title">projetos em destaque</h2>
           </div>
 

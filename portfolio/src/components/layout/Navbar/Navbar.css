@@ -1,6 +1,4 @@
 .navbar {
-  --navbar-side-width: clamp(4.6rem, 7vw, 7.2rem);
-
   position: fixed;
   inset: 0 0 auto 0;
   z-index: var(--z-navbar);
@@ -15,17 +13,10 @@
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
 }
 
 .navbar__brand {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: var(--navbar-side-width);
-  height: 4.2rem;
-  display: grid;
-  place-items: center;
   color: var(--color-text);
   font-family: var(--font-display);
   font-size: 1.72rem;
@@ -78,14 +69,7 @@
     height: 4rem;
   }
 
-  .navbar__inner {
-    justify-content: space-between;
-  }
-
   .navbar__brand {
-    position: static;
-    width: auto;
-    height: auto;
     font-size: 1.45rem;
   }
 

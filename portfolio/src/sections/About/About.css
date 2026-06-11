@@ -254,3 +254,33 @@
     width: min(100%, 30rem);
   }
 }
+
+@media (max-width: 620px) {
+  .about__vinyl {
+    aspect-ratio: 1 / 1.18;
+  }
+
+  .about__vinyl-content {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .about__vinyl-disc {
+    width: 20rem;
+    height: 20rem;
+  }
+
+  .about__vinyl-header {
+    top: -1.35rem;
+    width: 16rem;
+  }
+
+  .about__flip-hint {
+    bottom: -1.55rem;
+    width: 16rem;
+  }
+
+  .about__track-list {
+    width: 14rem;
+  }
+}

@@ -6,15 +6,15 @@ const navigation = [
     href: "#skills",
   },
   {
-    label: "Projects",
+    label: "Projetos",
     href: "#projects",
   },
   {
-    label: "About",
+    label: "Sobre",
     href: "#about",
   },
   {
-    label: "Contact",
+    label: "Contato",
     href: "#contact",
   },
 ];

@@ -4,7 +4,7 @@ import ProjectTrack from "../ProjectTrack/ProjectTrack";
 import "./Playlist.css";
 
 export default function Playlist({ projects }) {
-  const [activeProjectId, setActiveProjectId] = useState(projects[0]?.id ?? null);
+  const [activeProjectId, setActiveProjectId] = useState(null);
 
   function handleSelectProject(projectId) {
     setActiveProjectId((currentProjectId) =>
