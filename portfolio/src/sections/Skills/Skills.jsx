@@ -21,38 +21,66 @@ const skillAlbums = [
     category: "Backend",
     variant: "backend",
     icon: <FiServer />,
-    tracks: ["FastAPI", "Node.js", "REST APIs", "Auth", "CRUD", "Integrations"],
+    tracks: [
+      "FastAPI", 
+      "Node.js", 
+      "REST APIs", 
+      "Auth", 
+      "CRUD", 
+      "Integrations"
+    ],
   },
   {
     category: "Database",
     variant: "database",
     icon: <FiDatabase />,
-    tracks: ["PostgreSQL", "MongoDB", "SQL", "Modeling", "Neon", "Supabase"],
+    tracks: [
+      "PostgreSQL", 
+      "MongoDB", 
+      "SQL", 
+      "Modeling", 
+      "Neon", 
+      "Supabase"
+    ],
   },
   {
     category: "Cloud",
     variant: "cloud",
     icon: <FiCloud />,
-    tracks: ["AWS", "Vercel", "Render", "Deploy", "Serverless", "Environments"],
+    tracks: [
+      "AWS", 
+      "Vercel", 
+      "Render", 
+      "Deploy", 
+      "Serverless", 
+      "Environments"
+    ],
   },
   {
     category: "Soft Skills",
     variant: "soft",
     icon: <FiUsers />,
     tracks: [
-      "Communication",
-      "Organization",
-      "Creativity",
-      "Focus",
-      "Curiosity",
-      "Adaptability",
+      "Comunicação",
+      "Organização",
+      "Criatividade",
+      "Foco",
+      "Curiosidade",
+      "Adaptabilidade",
     ],
   },
   {
     category: "Tools",
     variant: "tools",
     icon: <FiTool />,
-    tracks: ["Git", "GitHub", "VS Code", "Scrum", "Kanban", "Docs"],
+    tracks: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Scrum",
+      "Kanban",
+      "Docs"
+    ],
   },
 ];
 
@@ -107,12 +135,12 @@ export default function Skills() {
     <section className="skills section" id="skills">
       <div className="container skills__layout">
         <aside className="skills__rail" aria-hidden="true">
-          <span className="skills__rail-text">discography</span>
+          <span className="skills__rail-text">discografia</span>
         </aside>
 
         <div className="skills__content">
           <div className="skills__intro">
-            <span className="skills__label">technologies</span>
+            <span className="skills__label">tecnologias</span>
 
             <h2 className="skills__title">
               soft &<span>hard skills.</span>
