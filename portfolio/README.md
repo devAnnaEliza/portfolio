@@ -1,16 +1,24 @@
-# React + Vite
+## Anna Eliza — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![React](https://img.shields.io/badge/-React-333333?style=flat&logo=react&logoColor=61DAFB) 
+![Vite](https://img.shields.io/badge/-Vite-333333?style=flat&logo=vite&logoColor=646CFF) 
+![JavaScript](https://img.shields.io/badge/-JavaScript-333333?style=flat&logo=javascript&logoColor=F7DF1E) 
+![CSS3](https://img.shields.io/badge/-CSS3-333333?style=flat&logo=css3&logoColor=1572B6)
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Este projeto nasceu da vontade de criar um portfólio que representasse não apenas minha trajetória como desenvolvedora, mas também uma das maiores influências da minha vida: a música.
 
-## React Compiler
+Por sempre ter mantido uma ligação muito forte com o universo musical, a ideia inicial foi transformar um portfólio profissional em uma experiência editorial inspirada em elementos da mídia física e da cultura dos álbuns. Em vez de seguir a estrutura tradicional de dashboards, landing pages corporativas ou interfaces SaaS, o objetivo foi construir uma identidade visual autoral baseada em capas de álbum, vinis, tracklists, discografias e encartes.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Cada seção do site foi pensada como parte de uma narrativa visual:
 
-## Expanding the ESLint configuration
+* **Hero** como a capa principal do álbum.
+* **Skills** como uma discografia.
+* **Projects** como uma playlist interativa.
+* **About** representado por um vinil com frente e verso.
+* **Contact** como o encerramento editorial da experiência.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O resultado é um portfólio que busca equilibrar criatividade, identidade visual e profissionalismo, apresentando projetos, habilidades e trajetória de forma mais pessoal, memorável e autêntica.
+
+
+**`⚠️ Projeto em desenvolvimento ⚠️`**
