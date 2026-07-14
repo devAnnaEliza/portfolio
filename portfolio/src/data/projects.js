@@ -67,7 +67,7 @@ export const projects = [
     title: "Gerenciamento de Ferramentas",
     type: "sistema de gestão de ferramentas",
     year: "2026",
-    stack: ["React", "FastAPI", "PostgreSQL"],
+    stack: ["Python"],
     description:
       "Sistema para controle e organização de ferramentas, com estrutura pensada para cadastro, consulta, atualização e gestão de informações operacionais.",
     demoUrl: "#",
