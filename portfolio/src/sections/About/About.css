@@ -268,7 +268,16 @@
   }
 
   .about__vinyl {
-    --sleeve-width: 82%;
-    --record-size: 36%;
+    --sleeve-width: 86%;
+    --record-size: 28%;
+  }
+
+  .about__vinyl-sleeve {
+    aspect-ratio: 1;
+  }
+
+  .about__vinyl-face {
+    min-height: auto;
+    aspect-ratio: auto;
   }
 }
