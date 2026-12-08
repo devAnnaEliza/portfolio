@@ -19,7 +19,7 @@ const personalTracks = [
 ];
 
 export default function About() {
-  const [flipCount, setFlipCount] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <section className="about section" id="about">
@@ -34,79 +34,78 @@ export default function About() {
 
           <div className="about__text">
             <p>
-              Sempre gostei de transformar ideias em algo real. 
-              Foi isso que me aproximou da tecnologia e continua sendo 
-              o que me motiva a criar novos projetos.
+              Sempre gostei de transformar ideias em algo real. Foi isso que me
+              aproximou da tecnologia, e é o que ainda me motiva a criar. Gosto de entender
+              o problema, organizar as peças e acompanhar uma ideia até ela se tornar algo
+              que as pessoas possam usar.
             </p>
             <p>
-              Música, filmes, séries e livros fazem parte do meu 
-              repertório tanto quanto o código e influenciam a forma como 
-              penso design, experiência e criatividade.
+              Música, filmes, séries e livros fazem parte do meu repertório
+              tanto quanto o código. Essas referências influenciam como penso o
+              design, o ritmo da navegação e os detalhes que dão personalidade
+              a uma experiência.
             </p>
-            <p>
-              No fim das contas, a curiosidade continua sendo o ponto de partida.
-            </p>
+            <p>A curiosidade continua sendo meu ponto de partida.</p>
           </div>
         </div>
 
-        <button
-          className="about__vinyl"
-          style={{ "--flip-rotation": `${flipCount * 180}deg` }}
-          type="button"
-          onClick={() => setFlipCount((current) => current + 1)}
-          aria-label="Virar disco"
-        >
-          <div className="about__vinyl-inner">
-            <div className="about__vinyl-face about__vinyl-face--front">
-              <div className="about__vinyl-disc">
-                <div className="about__vinyl-center" />
+        <div className="about__vinyl" data-open={isOpen}>
+          <div className="about__vinyl-disc" aria-hidden="true" />
+
+          <div className="about__vinyl-sleeve">
+            <div className="about__vinyl-face about__vinyl-face--front" aria-hidden={isOpen}>
+              <div className="about__vinyl-meta" aria-hidden="true">
+                <span>AE-001</span>
+                <span>Stereo</span>
               </div>
-
-              <div className="about__vinyl-content">
-                <div className="about__vinyl-header">
-                  <span>lado a</span>
-                  <span>faixas técnicas</span>
-                </div>
-
-                <ol className="about__track-list">
-                  {developerTracks.map((track, index) => (
-                    <li key={track} className="about__track">
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <strong>{track}</strong>
-                    </li>
-                  ))}
-                </ol>
-
-                <span className="about__flip-hint">clique para virar</span>
+              <p className="about__vinyl-title">sobre mim.</p>
+              <div className="about__vinyl-meta" aria-hidden="true">
+                <span>Clique para virar</span>
               </div>
             </div>
 
-            <div className="about__vinyl-face about__vinyl-face--back">
-              <div className="about__vinyl-disc">
-                <div className="about__vinyl-center" />
+            <div className="about__vinyl-face about__vinyl-face--back" id="about-vinyl-tracks" aria-hidden={!isOpen}>
+              <div className="about__vinyl-tracks">
+                <VinylTracks side="Lado A" label="Faixas técnicas" tracks={developerTracks} />
+                <VinylTracks side="Lado B" label="Faixas pessoais" tracks={personalTracks} />
               </div>
-
-              <div className="about__vinyl-content">
-                <div className="about__vinyl-header">
-                  <span>lado b</span>
-                  <span>faixas pessoais</span>
-                </div>
-
-                <ol className="about__track-list">
-                  {personalTracks.map((track, index) => (
-                    <li key={track} className="about__track">
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <strong>{track}</strong>
-                    </li>
-                  ))}
-                </ol>
-
-                <span className="about__flip-hint">clique para virar</span>
+              <div className="about__vinyl-meta" aria-hidden="true">
+                <span>AE-001 · Stereo</span>
+                <span>Clique para virar</span>
               </div>
             </div>
           </div>
-        </button>
+
+          <button
+            className="about__vinyl-toggle"
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="about-vinyl-tracks"
+            aria-label={isOpen ? "Fechar a capa do vinil" : "Virar a capa e ver as faixas"}
+          />
+        </div>
       </div>
     </section>
+  );
+}
+
+
+function VinylTracks({ side, label, tracks }) {
+  return (
+    <div>
+      <div className="about__vinyl-header">
+        <span>{side}</span>
+        <h3>{label}</h3>
+      </div>
+      <ol className="about__track-list" role="list">
+        {tracks.map((track, index) => (
+          <li key={track} className="about__track">
+            <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <strong>{track}</strong>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

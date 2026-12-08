@@ -1,4 +1,3 @@
-import { FiCompass } from "react-icons/fi";
 import { HiOutlineSparkles } from "react-icons/hi";
 
 import "./Hero.css";
@@ -6,78 +5,50 @@ import "./Hero.css";
 export default function Hero() {
   return (
     <section className="hero" id="hero">
-      <div className="hero__decor" aria-hidden="true">
-        <span className="hero__grooves" />
-        <span className="hero__dots" />
-        <span className="hero__cross" />
-        <span className="hero__mark hero__mark--top" />
-        <span className="hero__mark hero__mark--bottom" />
+      <div className="hero__record" aria-hidden="true">
+        <div className="hero__record-surface" />
+        <svg className="hero__record-label" viewBox="0 0 200 200">
+          <defs>
+            <path
+              id="hero-record-label-ring"
+              d="M 100,23 a 77,77 0 1,1 0,154 a 77,77 0 1,1 0,-154"
+            />
+          </defs>
+          <circle className="hero__record-paper" cx="100" cy="100" r="99" />
+          <text>
+            <textPath href="#hero-record-label-ring" textLength="480" lengthAdjust="spacing">
+              · FULL STACK DEVELOPER ·· FULL STACK DEVELOPER ·
+            </textPath>
+          </text>
+          <circle className="hero__record-ring" cx="100" cy="100" r="11" />
+          <circle className="hero__record-hole" cx="100" cy="100" r="6.5" />
+        </svg>
       </div>
 
-      <div className="container hero__meta-layer">
-        <div className="hero__meta hero__meta--left">
-          <FiCompass />
-          <span>rio de janeiro, brasil</span>
-        </div>
+      <div className="container hero__layout">
+        <div className="hero__content">
+          <p className="hero__meta">
+            <span>disponível para novos projetos</span>
+            <HiOutlineSparkles aria-hidden="true" />
+          </p>
+          <div className="hero__heading">
+            <p className="hero__now">desenvolvedora full stack</p>
 
-        <div className="hero__meta hero__meta--right">
-          <span>disponível para novos projetos</span>
-          <HiOutlineSparkles />
-        </div>
+            <h1 className="hero__title">
+              <span><span aria-hidden="true">Anna Eliza</span>.</span>{" "}
+            </h1>
 
-        <div className="container hero__layout">
-          <div className="hero__content">
-            <div className="hero__now" aria-hidden="true">
-              <span>desenvolvedora full stack</span>
-            </div>
-
-            <h1 className="hero__title">Anna Eliza</h1>
-
-            <div className="hero__wave" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <div className="hero__actions">
-              <a className="hero__primary-link" href="#projects">
-                conheça meus projetos
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
+            <p className="hero__signature">
+              código <span aria-hidden="true">·</span> música{" "}
+              <span aria-hidden="true">·</span> ideias
+            </p>
           </div>
 
-          <div className="hero__signature" aria-hidden="true">
-            <span>código</span>
-            <span className="hero__mini-wave" />
-            <span>música</span>
-            <span className="hero__mini-wave" />
-            <span>ideias</span>
-          </div>
-        </div>
-
-        <div className="hero__scroll-indicator" aria-hidden="true">
-          <span>scroll</span>
-          <div className="hero__scroll-mouse">
-            <span />
+          <div className="hero__actions">
+            <a className="hero__primary-link" href="#projects">
+              conheça meus projetos
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>

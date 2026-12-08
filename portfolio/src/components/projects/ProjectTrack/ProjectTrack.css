@@ -83,7 +83,6 @@
   color: var(--color-text-muted);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
-  text-transform: lowercase;
 }
 
 .project-track__stack {
@@ -286,7 +285,6 @@
   color: rgba(230, 209, 180, 0.72);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  text-transform: lowercase;
 }
 
 .project-track__details-meta {

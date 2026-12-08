@@ -155,3 +155,10 @@ Thumbs.db
 
 # Vercel local metadata
 .vercel/
+
+# Local AI tooling
+.codex/
+.opencode/
+.claude/
+.cursor/
+.github/copilot-instructions.md

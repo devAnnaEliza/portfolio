@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {  FiMonitor,  FiServer,  FiDatabase,  FiCloud,  FiUsers,  FiTool,} from "react-icons/fi";
+import {  FiMonitor,  FiServer,  FiDatabase,  FiCloud,  FiCpu,  FiTool,} from "react-icons/fi";
 
 import "./Skills.css";
 
@@ -57,16 +57,15 @@ const skillAlbums = [
     ],
   },
   {
-    category: "Soft Skills",
+    category: "IA",
     variant: "soft",
-    icon: <FiUsers />,
+    icon: <FiCpu />,
     tracks: [
-      "Comunicação",
-      "Organização",
-      "Criatividade",
-      "Foco",
-      "Curiosidade",
-      "Adaptabilidade",
+      "Documentação técnica",
+      "Auditoria",
+      "Prototipação",
+      "Automação",
+      "Desenvolvimento assistido",
     ],
   },
   {
@@ -143,7 +142,7 @@ export default function Skills() {
             <span className="skills__label">tecnologias</span>
 
             <h2 className="skills__title">
-              soft &<span>hard skills.</span>
+              <span>hard skills.</span>
             </h2>
 
             <p className="skills__description">

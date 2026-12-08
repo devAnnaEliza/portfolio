@@ -2,12 +2,12 @@ import Navbar from '../Navbar/Navbar'
 
 import './PageShell.css'
 
-export default function PageShell({ children }) {
+export default function PageShell({ children, isProjectsPage }) {
   return (
     <>
-      <Navbar />
+      <Navbar homePrefix={isProjectsPage ? "/" : ""} />
 
-      <main>
+      <main className={isProjectsPage ? "page-texture" : "page-texture page-texture--home"}>
         {children}
       </main>
     </>
